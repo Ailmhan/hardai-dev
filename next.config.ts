@@ -1,14 +1,22 @@
 import type { NextConfig } from "next";
 
+const immutable = [
+  { key: "Cache-Control", value: "public, max-age=31536000, immutable" },
+  { key: "CDN-Cache-Control", value: "public, max-age=31536000, immutable" },
+  { key: "Vercel-CDN-Cache-Control", value: "public, max-age=31536000, immutable" },
+];
+
 const nextConfig: NextConfig = {
   reactStrictMode: true,
-  transpilePackages: [
-    "three",
-    "@react-three/fiber",
-    "@react-three/drei",
-    "plotly.js-dist-min",
-    "react-plotly.js",
-  ],
+  transpilePackages: ["plotly.js-dist-min", "react-plotly.js"],
+  async headers() {
+    return [
+      { source: "/:path*.mp4", headers: immutable },
+      { source: "/:path*.jpg", headers: immutable },
+      { source: "/:path*.png", headers: immutable },
+      { source: "/:path*.webp", headers: immutable },
+    ];
+  },
 };
 
 export default nextConfig;

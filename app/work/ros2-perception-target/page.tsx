@@ -48,7 +48,7 @@ export default function CasePage() {
           Email the packet
         </a>
         <Link className="btn ghost" href="/work/ros2-perception-target/cell">
-          Shareable cell
+          Cell videos
         </Link>
         <Link className="btn ghost" href="/work/ros2-perception-target/eval">
           Eval HUD
@@ -56,11 +56,7 @@ export default function CasePage() {
       </p>
 
       <CellExplainer />
-
-      <video controls playsInline poster="/pick-cell.jpg" preload="metadata">
-        <source src="/pick-cell.mp4" type="video/mp4" />
-      </video>
-      <p className="meta">RViz: 6-axis stand-in, PICK / PLACE markers, cup on the debug image</p>
+      <p className="meta">RViz recordings: 6-axis stand-in, PICK / PLACE markers, cup on the debug image</p>
 
       <div className="metrics four">
         <div>

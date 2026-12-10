@@ -5,7 +5,7 @@ import { EvalHud } from "@/components/eval/EvalHud";
 export const metadata: Metadata = {
   title: "Eval HUD: cell-gym",
   description:
-    "Same eval HUD as the ROS cell: scripted 3D, RViz replay, PPO return, classical 19/20 vs PPO 0/20. No mocap.",
+    "Same eval HUD as the ROS cell: two RViz recordings, PPO return, classical 19/20 vs PPO 0/20. No mocap.",
   openGraph: { images: ["/ppo_curve.png"] },
 };
 

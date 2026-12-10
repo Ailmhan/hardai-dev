@@ -5,7 +5,7 @@ import { EvalHud } from "@/components/eval/EvalHud";
 export const metadata: Metadata = {
   title: "Eval HUD: Pick 7.8",
   description:
-    "Dual-viewport eval of the scripted ROS pick cell. URDF stand-in plus RViz JPEG replay. No mocap, no measured arm. Numbers from 45619fa and cell-gym da6365c.",
+    "Dual-viewport eval of the scripted ROS pick cell. Two RViz recordings on Vercel CDN. No mocap, no measured arm. Numbers from 45619fa and cell-gym da6365c.",
   openGraph: { images: ["/pick-cell.jpg"] },
 };
 
@@ -15,9 +15,9 @@ export default function EvalPage() {
       <p className="meta">Shareable · /work/ros2-perception-target/eval</p>
       <h1>The cell, as an eval HUD.</h1>
       <p className="lead">
-        Same visual language as a mocap lab bench — split sim and recording,
-        tracks, time series — using only numbers this packet actually has. There
-        is no real arm and no marker RMSE.
+        Same visual language as a mocap lab bench — split recordings, tracks,
+        time series — using only numbers this packet actually has. There is no
+        real arm and no marker RMSE.
       </p>
       <p>
         <Link href="/work/ros2-perception-target">Case study</Link>
@@ -47,8 +47,9 @@ export default function EvalPage() {
           <strong>19 / 20</strong> — <span className="mono">cell-gym @ da6365c</span>.
         </li>
         <li>
-          Left pane and bottom tracks: forward kinematics of the published URDF
-          stand-in. Right pane: RViz mp4 already on this site.
+          Both panes: RViz mp4s on this site (pick-cell.mp4, rviz-demo.mp4),
+          cached at Vercel’s edge. Bottom tracks: forward kinematics of the
+          published URDF stand-in, Plotly 2D.
         </li>
       </ul>
       <h2>What is not here</h2>

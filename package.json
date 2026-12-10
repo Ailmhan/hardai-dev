@@ -7,20 +7,16 @@
     "start": "next start --port 3000"
   },
   "dependencies": {
-    "@react-three/drei": "^10.7.9",
-    "@react-three/fiber": "^9.8.2",
     "next": "^15.1.6",
     "plotly.js-dist-min": "^4.3.1",
     "react": "^19.0.0",
     "react-dom": "^19.0.0",
-    "react-plotly.js": "^4.1.0",
-    "three": "^0.187.0"
+    "react-plotly.js": "^4.1.0"
   },
   "devDependencies": {
     "@types/node": "20.17.6",
     "@types/react": "19.3.3",
     "@types/react-plotly.js": "^2.6.4",
-    "@types/three": "^0.187.0",
     "typescript": "5.8.2"
   }
 }

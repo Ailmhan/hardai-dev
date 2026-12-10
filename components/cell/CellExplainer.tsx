@@ -1,16 +1,10 @@
 "use client";
 
 import dynamic from "next/dynamic";
-import { useMemo } from "react";
 import type { Data } from "plotly.js";
-import { CHART, LOOP_S, MEASURED, MOTION_S, PHASES } from "@/lib/cell/cycle";
-import { GRIP_CLOSED, GRIP_OPEN } from "@/lib/cell/kinematics";
-import { useCellCycle } from "./useCellCycle";
+import { CellVideoPair } from "@/components/CellVideo";
+import { CHART, LOOP_S, MEASURED } from "@/lib/cell/cycle";
 
-const CellCanvas = dynamic(() => import("./CellScene"), {
-  ssr: false,
-  loading: () => <div className="simulab-stage-fallback">Loading the cell…</div>,
-});
 const LabPlotLight = dynamic(() => import("@/components/charts/LabPlotLight"), {
   ssr: false,
   loading: () => <div className="labplot-fallback">Loading traces…</div>,
@@ -54,32 +48,32 @@ const BOM = [
   {
     n: "06",
     t: "URDF stand-in",
-    d: "6-axis primitive arm. No mesh collision, no force, no commissioned cell. RViz and this card share the lengths.",
+    d: "6-axis primitive arm. No mesh collision, no force, no commissioned cell. RViz shares the lengths.",
   },
 ];
 
-function fmt(n: number, d = 3): string {
-  return n.toFixed(d);
-}
-
 export function CellExplainer({ shareHref = "/work/ros2-perception-target/cell" }: { shareHref?: string }) {
-  const { ui, snap, controls } = useCellCycle();
-  const gripPct = useMemo(() => {
-    const span = GRIP_OPEN - GRIP_CLOSED;
-    return Math.round((1 - (ui.gripper - GRIP_CLOSED) / span) * 100);
-  }, [ui.gripper]);
+  const heightData: Data[] = [
+    {
+      type: "scatter",
+      mode: "lines",
+      name: "tcp z",
+      x: CHART.map((p) => p.t),
+      y: CHART.map((p) => p.z),
+      line: { color: "#e06b1f", width: 2.4 },
+      hovertemplate: "%{x:.2f} s<br>z %{y:.3f} m<extra></extra>",
+    },
+  ];
 
   return (
-    <section className="simulab" aria-label="Interactive pick cell">
+    <section className="simulab" aria-label="Pick cell recordings">
       <header className="simulab-head">
         <div className="simulab-head-l">
           <span className="simulab-pill">HardAI</span>
           <span className="simulab-pill accent">CellLab</span>
           <span className="simulab-kicker">ROS-2 JAZZY · SYSTEM NOTES</span>
         </div>
-        <div className="simulab-head-r">
-          PICK CELL · LIVE 3D · {LOOP_S.toFixed(1)} S LOOP
-        </div>
+        <div className="simulab-head-r">PICK CELL · RVIZ · {LOOP_S.toFixed(1)} S LOOP</div>
       </header>
 
       <div className="simulab-title">
@@ -98,105 +92,53 @@ export function CellExplainer({ shareHref = "/work/ros2-perception-target/cell" 
           How does a JPEG become a grasp the cell can abort?
           <span>
             Detector → pose in <code>base_link</code> → classical PickPolicy
-            (FSM + IK). Scripted playback of the measured 7800 ms cycle. Drag to
-            orbit.
+            (FSM + IK). Recorded RViz of the measured 7800 ms cycle — not a live
+            3D stand-in.
           </span>
         </p>
       </div>
 
-      <div className="simulab-stage">
-        <CellCanvas
-          snap={snap}
-          cutaway={controls.cutaway}
-          labels={controls.labels}
-          state={ui.state}
-        />
-      </div>
-      <div className="simulab-stage-bar">
-        <button type="button" className="simulab-btn" onClick={controls.toggle} aria-pressed={controls.playing}>
-          {controls.playing ? "Pause" : "Play"}
-        </button>
-        <button type="button" className="simulab-btn ghost" onClick={controls.reset}>
-          Reset
-        </button>
-        <button type="button" className="simulab-btn ghost" onClick={controls.abort}>
-          Abort → home
-        </button>
-        <label className="simulab-check">
-          <input
-            type="checkbox"
-            checked={controls.cutaway}
-            onChange={(e) => controls.setCutaway(e.target.checked)}
-          />
-          Cutaway
-        </label>
-        <label className="simulab-check">
-          <input
-            type="checkbox"
-            checked={controls.labels}
-            onChange={(e) => controls.setLabels(e.target.checked)}
-          />
-          Labels
-        </label>
-      </div>
+      <CellVideoPair />
 
       <div className="simulab-metrics">
-        <Metric label="FSM" value={ui.state.replaceAll("_", " ")} hint=" /cell/state" bar="#2f6fed" />
-        <Metric
-          label="CYCLE"
-          value={`${Math.round(ui.cycleMs)}`}
-          unit="ms"
-          hint={`mean ${MEASURED.cycleMs} · 10/10`}
-          bar="#e06b1f"
-        />
-        <Metric label="POSE X" value={fmt(ui.pose.x)} unit="m" hint="base_link" bar="#3d8f4a" />
-        <Metric label="POSE Y" value={fmt(ui.pose.y, 3)} unit="m" hint={ui.snapped ? "table snap" : "pinhole z"} bar="#c43b2e" />
-        <Metric
-          label="INFER"
-          value={fmt(ui.inferenceMs, 1)}
-          unit="ms"
-          hint="YOLOv8n CPU n=9"
-          bar="#8a6bb5"
-        />
-        <Metric
-          label="GRIP"
-          value={gripPct > 50 ? "CLOSE" : "OPEN"}
-          hint={`${fmt(ui.gripper, 3)} m`}
-          bar="#5c5c5c"
-        />
+        <Metric label="CYCLE" value={`${MEASURED.cycleMs}`} unit="ms" hint="10/10 interpolation" bar="#e06b1f" />
+        <Metric label="IMAGE→POSE" value="31.5" unit="ms" hint="warm n=10" bar="#2f6fed" />
+        <Metric label="YOLO" value="28.9" unit="ms" hint="CPU n=9" bar="#8a6bb5" />
+        <Metric label="P / R" value="1.00 / 0.87" hint="30 held-out stills" bar="#3d8f4a" />
+        <Metric label="TABLE Z" value="0.09" unit="m" hint="plane snap" bar="#c43b2e" />
+        <Metric label="POLICY" value="FSM+IK" hint="not trained" bar="#5c5c5c" />
       </div>
 
       <div className="simulab-bottom">
         <div className="simulab-panel">
           <div className="simulab-panel-h">
-            <span>TOP VIEW · PICK CYCLE</span>
-            <span className="mono">{ui.state}</span>
+            <span>TCP HEIGHT · SCRIPTED MOVES</span>
+            <span className="mono">table 0.09 m</span>
           </div>
-          <div className="simulab-cycle">
-            <TopView snapshotState={ui.state} cup={ui.cup} tcp={ui.tcp} />
-            <ol className="simulab-phases">
-              {PHASES.map((p) => (
-                <li key={p.state} className={p.state === ui.state ? "on" : ""}>
-                  {p.state.replaceAll("_", " ")}
-                </li>
-              ))}
-            </ol>
-          </div>
+          <LabPlotLight
+            data={heightData}
+            height={180}
+            layout={{
+              showlegend: false,
+              xaxis: { title: { text: "t (s)" }, range: [0, LOOP_S] },
+              yaxis: { title: { text: "z (m)" } },
+              margin: { t: 16, r: 12, b: 40, l: 48 },
+            }}
+          />
           <p className="simulab-cap">
-            Live: table from above. Green PICK, orange PLACE. Motion is cosine
-            joint interpolation, not contact.
+            A detection locks XY; z snaps to 0.09 m. Approach 0.12 m, then grasp,
+            lift, place, home. Not contact.
           </p>
         </div>
         <div className="simulab-panel">
           <div className="simulab-panel-h">
-            <span>TCP HEIGHT · {MOTION_S.toFixed(1)} S MOVES</span>
-            <span className="mono">{fmt(ui.tcp.z, 3)} m</span>
+            <span>WHAT YOU ARE WATCHING</span>
+            <span className="mono">mp4 · CDN</span>
           </div>
-          <HeightChart t={ui.t} />
-          <p className="simulab-cap">
-            A detection locks XY; z snaps to 0.09 m. Approach 0.12 m, then grasp,
-            lift, place, home. Displayed clock scales the 7.6 s moves to the
-            measured 7800 ms.
+          <p className="simulab-cap" style={{ marginTop: 0 }}>
+            Left: pick-cell.mp4 (141 KB). Right: rviz-demo.mp4 (909 KB). Both sit
+            in <code>public/</code> and ship from Vercel’s edge with a one-year
+            immutable cache. Native video controls — no WebGL payload.
           </p>
         </div>
       </div>
@@ -244,75 +186,5 @@ function Metric({
       <em style={{ borderColor: bar }}>{label}</em>
       <span>{hint}</span>
     </div>
-  );
-}
-
-function TopView({
-  snapshotState,
-  cup,
-  tcp,
-}: {
-  snapshotState: string;
-  cup: { x: number; y: number };
-  tcp: { x: number; y: number };
-}) {
-  const sx = (x: number) => 20 + ((x - 0.0) / 0.7) * 200;
-  const sy = (y: number) => 90 - ((y + 0.23) / 0.46) * 80;
-  return (
-    <svg viewBox="0 0 240 120" className="simulab-svg" role="img" aria-label="Top view of the table">
-      <rect x="18" y="18" width="204" height="84" rx="6" fill="#ece7df" stroke="#d3cdc3" />
-      <rect x={sx(0.32) - 72} y={sy(0) - 32} width="144" height="64" rx="3" fill="#ddd6cb" />
-      <circle cx={sx(0)} cy={sy(0)} r="10" fill="#6d7278" />
-      <circle cx={sx(0.33)} cy={sy(0.009)} r="9" fill="none" stroke="#3d8f4a" strokeWidth="2" />
-      <rect x={sx(0.42) - 10} y={sy(0.16) - 10} width="20" height="20" fill="#e06b1f" opacity="0.85" />
-      <circle cx={sx(0.2)} cy={sy(0.0)} r="4" fill="#1a1a1a" />
-      <circle cx={sx(cup.x)} cy={sy(cup.y)} r="6" fill="#f3efe8" stroke="#b9b1a6" />
-      <circle cx={sx(tcp.x)} cy={sy(tcp.y)} r="3" fill="#c43b2e" />
-      <text x={sx(0.33)} y={sy(0.009) + 22} textAnchor="middle" fontSize="8" fill="#5c5c5c">
-        PICK
-      </text>
-      <text x={sx(0.42)} y={sy(0.16) + 24} textAnchor="middle" fontSize="8" fill="#5c5c5c">
-        PLACE
-      </text>
-      <title>{snapshotState}</title>
-    </svg>
-  );
-}
-
-function HeightChart({ t }: { t: number }) {
-  const u = ((t % LOOP_S) + LOOP_S) % LOOP_S;
-  const data: Data[] = [
-    {
-      type: "scatter",
-      mode: "lines",
-      name: "tcp z",
-      x: CHART.map((p) => p.t),
-      y: CHART.map((p) => p.z),
-      line: { color: "#e06b1f", width: 2.4 },
-      hovertemplate: "%{x:.2f} s<br>z %{y:.3f} m<extra></extra>",
-    },
-  ];
-  return (
-    <LabPlotLight
-      data={data}
-      height={180}
-      layout={{
-        showlegend: false,
-        xaxis: { title: { text: "t (s)" }, range: [0, LOOP_S] },
-        yaxis: { title: { text: "z (m)" } },
-        shapes: [
-          {
-            type: "line",
-            x0: u,
-            x1: u,
-            y0: 0,
-            y1: 1,
-            yref: "paper",
-            line: { color: "#1a1916", width: 1, dash: "dot" },
-          },
-        ],
-        margin: { t: 16, r: 12, b: 40, l: 48 },
-      }}
-    />
   );
 }
