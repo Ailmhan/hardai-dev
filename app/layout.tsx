@@ -25,11 +25,11 @@ export const metadata: Metadata = {
     template: "%s — HardAI",
   },
   description:
-    "ROS 2 Jazzy perception to a PoseStamped in base_link (31.5 ms), classical PickPolicy with abort, Gymnasium plant, PPO that did not place. On-site EU; sponsorship required.",
+    "ROS 2 Jazzy perception to a PoseStamped in base_link (31.5 ms), 7-DOF human-like arm, mink IK on a Panda and a Shadow Hand, PPO that did not place. On-site EU; sponsorship required.",
   openGraph: {
     title: "HardAI — Alimhan Nurekenov",
     description:
-      "Public ROS 2 pick cell, Gymnasium cup-pick env, PPO curve that did not place.",
+      "Public ROS 2 pick cell, 7-DOF human-like arm, mink Panda vs table, PPO that did not place.",
     url: site,
     siteName: "HardAI",
     type: "website",
@@ -53,8 +53,8 @@ const jsonLd = {
     "https://github.com/Ailmhan/ros2-perception-target",
     "https://github.com/Ailmhan/cell-gym",
     "https://github.com/Ailmhan/anthro-arm",
+    "https://github.com/Ailmhan/panda-mink",
     "https://github.com/Ailmhan/shadow-curl",
-    "https://github.com/Ailmhan/cassie-pd",
     "https://www.linkedin.com/in/alimhan-nurekenov-568a111ba/",
   ],
 };
@@ -102,6 +102,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
               <a href="https://github.com/Ailmhan/ros2-perception-target">ROS 2</a>
               <a href="https://github.com/Ailmhan/cell-gym">cell-gym</a>
               <a href="https://github.com/Ailmhan/anthro-arm">anthro-arm</a>
+              <a href="https://github.com/Ailmhan/panda-mink">panda-mink</a>
             </nav>
             Astana area · on-site EU · sponsorship required ·{" "}
             <a href="mailto:alimhannurekenov@gmail.com">alimhannurekenov@gmail.com</a>

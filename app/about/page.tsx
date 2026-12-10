@@ -53,10 +53,10 @@ export default function AboutPage() {
         0/20; classical 19/20 on that plant. Separate from the cell:{" "}
         <a href="https://github.com/Ailmhan/anthro-arm">anthro-arm</a> (7-DOF
         human-like kinematics),{" "}
+        <a href="https://github.com/Ailmhan/panda-mink">panda-mink</a> (mink
+        collision IK on a Menagerie Panda),{" "}
         <a href="https://github.com/Ailmhan/shadow-curl">shadow-curl</a> (Shadow
-        Hand E3M5 from Menagerie),{" "}
-        <a href="https://github.com/Ailmhan/cassie-pd">cassie-pd</a> (Agility
-        Cassie PD vs drop). One ESP32 talking display, not a robot. No
+        Hand fingertip IK). One ESP32 talking display, not a robot. No
         industrial cell commissioning.
       </p>
 

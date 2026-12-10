@@ -8,11 +8,12 @@ export default function WorkIndex() {
   return (
     <article>
       <p className="meta">Work</p>
-      <h1>Separate machines. One original cell.</h1>
+      <h1>Perception loop first. Then kinematics that are not that cell.</h1>
       <p className="lead">
-        The ROS pick cell is the perception artifact. The arm, the Shadow Hand,
-        and Cassie are different stacks — not slices of that cell. GitHub history
-        is not rewritten. Nothing here is a commissioned robot.
+        The ROS pick cell is the perception artifact. The 7-DOF arm, the Panda
+        table IK, and the Shadow Hand are different stacks — not slices of that
+        cell. GitHub history is not rewritten. Nothing here is a commissioned
+        robot.
       </p>
       {WORK.map((item) => (
         <Link className="card" href={item.href} key={item.href}>
@@ -46,8 +47,9 @@ export default function WorkIndex() {
         <li>CAI Concierge AI — company product, not this domain.</li>
         <li>An ESP32 talking display — built, not a robot, not this repository.</li>
         <li>
-          pick-policy / tool-down-ik / det-hold / plane-snap — those GitHub repos
-          still exist; they were slices of the cell and are not case studies.
+          pick-policy / tool-down-ik / det-hold / plane-snap — cell slices, not
+          case studies. cassie-pd — a PD-versus-drop driver, not a walk, not
+          listed.
         </li>
       </ul>
     </article>
