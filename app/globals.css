@@ -278,3 +278,178 @@ video { width: 100%; border: 1px solid var(--line); background: #000; margin: 16
   header.top nav a:not(.brand), footer, .btn { display: none; }
   a { color: #111; text-decoration: none; }
 }
+
+/* Eval HUD — screenshot language, black chrome, no fake mocap */
+.evalhud {
+  font-family: "IBM Plex Sans", Inter, ui-sans-serif, system-ui, sans-serif;
+  background: #0a0c10;
+  color: #e8edf2;
+  border: 1px solid #1c222c;
+  border-radius: 18px;
+  padding: 14px 14px 12px;
+  margin: 28px 0 40px;
+  letter-spacing: 0;
+  line-height: 1.35;
+  overflow: hidden;
+  max-width: 100%;
+}
+.evalhud a { color: #9ecbff; }
+.evalhud a:hover { color: #fff; }
+.evalhud-head {
+  display: flex; justify-content: space-between; align-items: center;
+  gap: 12px; flex-wrap: wrap; margin-bottom: 10px;
+}
+.evalhud-head-l { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.evalhud-head-r {
+  font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; color: #8b95a3;
+}
+.evalhud-pill {
+  display: inline-block; font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase;
+  padding: 4px 9px; border-radius: 999px; background: #e8edf2; color: #0a0c10;
+}
+.evalhud-pill.accent { background: #e06b1f; color: #fff; }
+.evalhud-kicker { font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: #8b95a3; }
+.evalhud-title {
+  display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 16px; margin: 4px 0 10px;
+}
+.evalhud-title h2 {
+  font-size: clamp(28px, 4.4vw, 44px); line-height: 0.95; font-weight: 500;
+  margin: 0 0 6px; letter-spacing: -0.03em; color: #f4f7fa;
+}
+.evalhud-lede { margin: 0; font-size: 14px; color: #c5ccd4; }
+.evalhud-lede.dim { color: #8b95a3; font-size: 13px; }
+.evalhud-dual {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 8px;
+}
+.evalhud-pane {
+  background: #11151c; border: 1px solid #1c222c; border-radius: 12px; overflow: hidden;
+  min-width: 0;
+}
+.evalhud-pane-h {
+  display: flex; justify-content: space-between; align-items: center; gap: 8px;
+  padding: 7px 10px; font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase;
+  color: #8b95a3; border-bottom: 1px solid #1c222c;
+}
+.evalhud-warn { color: #e6a23c; letter-spacing: 0.1em; }
+.evalhud-stage {
+  position: relative; height: min(38vw, 340px); min-height: 200px; background: #f6f3ee;
+}
+.evalhud-stage canvas { display: block; width: 100% !important; height: 100% !important; touch-action: none; }
+.evalhud-stage-video { background: #000; }
+.evalhud-stage-video video {
+  display: block; width: 100%; height: 100%; object-fit: contain; margin: 0; border: 0;
+  background: #000;
+}
+.evalhud-fallback {
+  height: 100%; display: flex; align-items: center; justify-content: center;
+  color: #8b95a3; font-size: 13px; background: #11151c;
+}
+.evalhud-clock {
+  position: absolute; left: 10px; bottom: 8px;
+  font-size: 18px; font-variant-numeric: tabular-nums; letter-spacing: 0.04em;
+  color: #f4f7fa; text-shadow: 0 1px 8px rgba(0,0,0,0.55);
+  pointer-events: none;
+}
+.evalhud-stage-video .evalhud-clock { color: #e6a23c; font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; }
+.evalhud-play {
+  position: absolute; inset: 0; margin: auto; width: 64px; height: 64px;
+  border-radius: 50%; border: 0; cursor: pointer;
+  background: rgba(10,12,16,0.72); color: #f4f7fa;
+  font: inherit; font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase;
+}
+.evalhud-play:hover { background: rgba(10,12,16,0.9); }
+.evalhud-controls {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 8px 0 10px;
+}
+.evalhud-btn {
+  font: inherit; font-size: 12px; letter-spacing: 0.04em; text-transform: uppercase;
+  background: #e8edf2; color: #0a0c10; border: 0; border-radius: 999px;
+  padding: 7px 12px; cursor: pointer;
+}
+.evalhud-btn.ghost { background: transparent; color: #e8edf2; border: 1px solid #2a323c; }
+.evalhud-progress {
+  flex: 1 1 120px; height: 4px; background: #1c222c; border-radius: 99px; overflow: hidden;
+  min-width: 80px;
+}
+.evalhud-progress i {
+  display: block; height: 100%; background: #e06b1f; width: 0;
+}
+.evalhud-ctrl-meta { font-size: 11px; color: #8b95a3; font-variant-numeric: tabular-nums; }
+.evalhud-bottom {
+  display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 8px;
+}
+.evalhud-tracks, .evalhud-real {
+  background: #0e1218; border: 1px solid #1c222c; border-radius: 12px;
+  padding: 8px 10px 10px; min-width: 0;
+}
+.evalhud-panel-h {
+  display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap;
+  font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase; color: #8b95a3;
+  margin-bottom: 6px;
+}
+.evalhud-legend {
+  display: flex; align-items: center; gap: 6px; text-transform: none; letter-spacing: 0;
+  font-size: 10px; color: #8b95a3;
+}
+.evalhud-legend i {
+  display: inline-block; width: 8px; height: 8px; border-radius: 50%;
+}
+.evalhud-track-grid {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 4px;
+}
+.evalhud-svg { width: 100%; height: auto; display: block; }
+.evalhud-svg-wide { margin-top: 4px; }
+.evalhud-svg-label {
+  fill: #8b95a3; font-size: 9px; letter-spacing: 0.08em; text-transform: uppercase;
+  font-family: inherit;
+}
+.evalhud-svg-tick { fill: #6b7582; font-size: 8px; font-family: inherit; }
+.evalhud-cap { font-size: 11px; color: #8b95a3; margin: 8px 0 0; }
+.evalhud-cap .mono { color: #c5ccd4; }
+.evalhud-real-split {
+  display: grid; grid-template-columns: minmax(0, 1fr) 118px; gap: 8px; align-items: stretch;
+}
+.evalhud-now {
+  display: flex; flex-direction: column; gap: 8px;
+  border-left: 1px solid #1c222c; padding-left: 8px;
+}
+.evalhud-now em {
+  display: block; font-style: normal; font-size: 9px; letter-spacing: 0.12em;
+  text-transform: uppercase; color: #8b95a3;
+}
+.evalhud-now b {
+  display: block; font-size: 20px; font-weight: 500; letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums; line-height: 1.1; color: #6ec8ff;
+}
+.evalhud-now b.mute { color: #e6a23c; }
+.evalhud-now b small { font-size: 10px; margin-left: 3px; color: #8b95a3; }
+.evalhud-now span { display: block; font-size: 10px; color: #6b7582; }
+.evalhud-bars { display: grid; gap: 6px; margin-top: 8px; }
+.evalhud-bar-meta {
+  display: flex; justify-content: space-between; font-size: 11px; color: #c5ccd4;
+}
+.evalhud-bar-track {
+  height: 6px; background: #1c222c; border-radius: 99px; overflow: hidden; margin: 3px 0;
+}
+.evalhud-bar-track i {
+  display: block; height: 100%; background: #3d8f4a;
+}
+.evalhud-bar-track i[data-id="ppo"],
+.evalhud-bar-track i[data-id="random"] { background: #e06b1f; min-width: 0; }
+.evalhud-bars em { font-style: normal; font-size: 10px; color: #6b7582; }
+.evalhud-foot {
+  display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+  font-size: 10px; letter-spacing: 0.08em; text-transform: uppercase; color: #6b7582;
+  border-top: 1px solid #1c222c; margin-top: 10px; padding-top: 8px;
+}
+
+@media (max-width: 820px) {
+  .evalhud { padding: 10px 8px 8px; border-radius: 14px; }
+  .evalhud-title, .evalhud-dual, .evalhud-bottom, .evalhud-track-grid, .evalhud-real-split {
+    grid-template-columns: 1fr;
+  }
+  .evalhud-stage { height: 220px; }
+  .evalhud-now { border-left: 0; border-top: 1px solid #1c222c; padding-left: 0; padding-top: 8px; flex-direction: row; flex-wrap: wrap; }
+  .evalhud-now > div { flex: 1 1 30%; min-width: 90px; }
+  .evalhud-now b { font-size: 18px; }
+}

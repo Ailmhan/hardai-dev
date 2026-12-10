@@ -12,7 +12,9 @@ Domain: **https://hardai.dev** — attach this GitHub repo in Vercel. Until that
 | `/work` | Case index |
 | `/work/ros2-perception-target` | Full pick-cell case (tables, policy, gaps) |
 | `/work/ros2-perception-target/cell` | Interactive 3D explainer |
+| `/work/ros2-perception-target/eval` | Dual-viewport eval HUD (sim + RViz, real series only) |
 | `/work/cell-gym` | Gymnasium / MuJoCo plant |
+| `/work/cell-gym/eval` | Same HUD, cell-gym kicker |
 | `/work/ppo-pick` | PPO 400k steps, 0/20 place |
 | `/method` | What goes public vs not |
 | `/method/policy` | Classical vs learned contract |

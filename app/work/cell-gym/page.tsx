@@ -28,6 +28,9 @@ export default function CellGymCase() {
         <a className="btn" href="https://github.com/Ailmhan/cell-gym">
           Open the repository
         </a>
+        <Link className="btn ghost" href="/work/cell-gym/eval">
+          Eval HUD
+        </Link>
         <Link className="btn ghost" href="/work/ppo-pick">
           PPO run
         </Link>

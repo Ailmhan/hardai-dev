@@ -34,6 +34,9 @@ export default function PpoPickCase() {
         <Link className="btn ghost" href="/work/cell-gym">
           Gymnasium env
         </Link>
+        <Link className="btn ghost" href="/work/cell-gym/eval">
+          Eval HUD
+        </Link>
       </p>
 
       <div className="metrics four">

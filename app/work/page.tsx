@@ -26,6 +26,20 @@ export default function WorkIndex() {
           <span className="btn">Open case →</span>
         </div>
       </Link>
+      <Link className="card" href="/work/ros2-perception-target/eval">
+        <img src="/pick-cell.jpg" alt="RViz pick cell recording used as the measured slot" />
+        <div>
+          <span className="tag">Eval HUD</span>
+          <span className="tag">No mocap</span>
+          <span className="tag">JPEG replay</span>
+          <h2>Dual-viewport eval</h2>
+          <p>
+            Scripted 3D + RViz recording, sim EE tracks, PPO return, classical
+            19/20 vs PPO 0/20. Not a lab. Not 2.5 mm RMSE.
+          </p>
+          <span className="btn">Open HUD →</span>
+        </div>
+      </Link>
       <Link className="card" href="/work/cell-gym">
         <img src="/env_reset.png" alt="MuJoCo cell-gym plant" />
         <div>
@@ -58,6 +72,10 @@ export default function WorkIndex() {
         Interactive 3D of the ROS cell (scripted 7.8 s cycle, not a real arm):{" "}
         <Link href="/work/ros2-perception-target/cell">
           /work/ros2-perception-target/cell
+        </Link>
+        . Eval HUD (sim + RViz, real series only):{" "}
+        <Link href="/work/ros2-perception-target/eval">
+          /work/ros2-perception-target/eval
         </Link>
         . Notes on what we actually read:{" "}
         <Link href="/method/research">/method/research</Link>.

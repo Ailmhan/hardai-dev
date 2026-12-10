@@ -50,6 +50,9 @@ export default function CasePage() {
         <Link className="btn ghost" href="/work/ros2-perception-target/cell">
           Shareable cell
         </Link>
+        <Link className="btn ghost" href="/work/ros2-perception-target/eval">
+          Eval HUD
+        </Link>
       </p>
 
       <CellExplainer />

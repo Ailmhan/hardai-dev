@@ -22,6 +22,8 @@ export default function CellPage() {
       <p>
         <Link href="/work/ros2-perception-target">Case study</Link>
         {" · "}
+        <Link href="/work/ros2-perception-target/eval">Eval HUD</Link>
+        {" · "}
         <a href="https://github.com/Ailmhan/ros2-perception-target">Repository</a>
         {" · "}
         <Link href="/method/policy">How policy is used here</Link>

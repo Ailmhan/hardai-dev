@@ -210,6 +210,24 @@ export function sampleChart(n = 80): { t: number; z: number; state: FsmState }[]
   return out;
 }
 
+/** Scripted EE / cup / joints. Not mocap. Not a measured cell. */
+export function sampleTracks(n = 96): {
+  t: number;
+  tcp: Vec3;
+  cup: Vec3 & { held: boolean };
+  joints: ArmJoints;
+  state: FsmState;
+}[] {
+  const out = [];
+  for (let i = 0; i < n; i++) {
+    const t = (i / (n - 1)) * LOOP_S;
+    const s = snapshotAt(t);
+    out.push({ t, tcp: s.tcp, cup: s.cup, joints: s.joints, state: s.state });
+  }
+  return out;
+}
+
 export const CHART = sampleChart();
+export const TRACKS = sampleTracks();
 
 export { START };

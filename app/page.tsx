@@ -22,6 +22,9 @@ export default function Home() {
         <Link className="btn ghost" href="/work/ppo-pick">
           PPO numbers
         </Link>
+        <Link className="btn ghost" href="/work/ros2-perception-target/eval">
+          Eval HUD
+        </Link>
       </p>
       <div className="metrics four">
         <div>

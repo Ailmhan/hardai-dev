@@ -59,6 +59,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
               <Link href="/work">Work</Link>
               <Link href="/work/ros2-perception-target">Case</Link>
               <Link href="/work/ros2-perception-target/cell">Cell</Link>
+              <Link href="/work/ros2-perception-target/eval">Eval</Link>
               <Link href="/method">Method</Link>
               <Link href="/method/policy">Policy</Link>
               <Link href="/method/research">Notes</Link>

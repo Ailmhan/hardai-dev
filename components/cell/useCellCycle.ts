@@ -22,7 +22,12 @@ type Controls = {
   setCutaway: (v: boolean) => void;
 };
 
-export function useCellCycle(): { ui: CellSnapshot; snap: RefObject<CellSnapshot>; controls: Controls } {
+export function useCellCycle(): {
+  ui: CellSnapshot;
+  snap: RefObject<CellSnapshot>;
+  tRef: RefObject<number>;
+  controls: Controls;
+} {
   const [ui, setUi] = useState<CellSnapshot>(() => snapshotAt(0));
   const snap = useRef<CellSnapshot>(ui);
   const tRef = useRef(0);
@@ -110,6 +115,7 @@ export function useCellCycle(): { ui: CellSnapshot; snap: RefObject<CellSnapshot
   return {
     ui,
     snap,
+    tRef,
     controls: {
       playing,
       play,
