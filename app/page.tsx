@@ -15,6 +15,9 @@ export default function Home() {
         <Link className="btn" href="/work/ros2-perception-target">
           Open the case study
         </Link>
+        <Link className="btn ghost" href="/work/ros2-perception-target/cell">
+          Interactive cell
+        </Link>
         <a className="btn ghost" href="https://github.com/Ailmhan/ros2-perception-target">
           Clone the repo
         </a>

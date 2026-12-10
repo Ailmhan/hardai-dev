@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import Link from "next/link";
+import { CellExplainer } from "@/components/cell/CellExplainer";
 
 export const metadata: Metadata = {
   title: "Case: ROS 2 pick cell",
@@ -45,7 +47,12 @@ export default function CasePage() {
         <a className="btn ghost" href="mailto:alimhannurekenov@gmail.com">
           Email the packet
         </a>
+        <Link className="btn ghost" href="/work/ros2-perception-target/cell">
+          Shareable cell
+        </Link>
       </p>
+
+      <CellExplainer />
 
       <video controls playsInline poster="/pick-cell.jpg" preload="metadata">
         <source src="/pick-cell.mp4" type="video/mp4" />

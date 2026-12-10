@@ -26,6 +26,13 @@ export default function WorkIndex() {
           <span className="btn">Open case →</span>
         </div>
       </Link>
+      <p>
+        Interactive 3D of the same cell (scripted 7.8 s cycle, not a real arm):{" "}
+        <Link href="/work/ros2-perception-target/cell">
+          /work/ros2-perception-target/cell
+        </Link>
+        .
+      </p>
       <h2>Not listed here</h2>
       <ul>
         <li>Production RAG at Bilim Group — on the CV, not a public robot cell.</li>

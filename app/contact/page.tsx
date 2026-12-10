@@ -35,6 +35,8 @@ export default function ContactPage() {
       <h2>What to attach</h2>
       <ul>
         <li>This site’s case URL: /work/ros2-perception-target</li>
+        <li>Interactive cell: /work/ros2-perception-target/cell</li>
+        <li>Policy note: /method/policy</li>
         <li>The public repo, not a zip of private code</li>
         <li>The measured tables, not a claim of a commissioned cell</li>
       </ul>

@@ -30,7 +30,7 @@ pre {
   line-height: 1.45;
   color: var(--muted);
 }
-.wrap { max-width: 1040px; margin: 0 auto; padding: 0 24px; }
+.wrap { max-width: 1040px; margin: 0 auto; padding: 0 24px; overflow-x: clip; }
 header.top {
   display: flex; justify-content: space-between; align-items: baseline;
   padding: 28px 0 22px; border-bottom: 1px solid var(--line); gap: 16px;
@@ -111,6 +111,167 @@ video { width: 100%; border: 1px solid var(--line); background: #000; margin: 16
 @media (max-width: 820px) {
   .metrics, .metrics.four, .grid-2, .pipeline, .card { grid-template-columns: 1fr; }
   header.top { flex-direction: column; align-items: flex-start; }
+}
+
+/* SimuLab-like product card — explainer only */
+.simulab {
+  font-family: "IBM Plex Sans", Inter, ui-sans-serif, system-ui, sans-serif;
+  background: #f6f3ee;
+  color: #1a1916;
+  border-radius: 28px;
+  padding: 22px 22px 16px;
+  margin: 28px 0 40px;
+  letter-spacing: 0;
+  line-height: 1.4;
+  overflow: hidden;
+  max-width: 100%;
+}
+.simulab p, .simulab ul, .simulab ol { max-width: none; color: inherit; }
+.simulab a { color: #c45a12; }
+.simulab a:hover { color: #1a1916; }
+.simulab-head {
+  display: flex; justify-content: space-between; align-items: center;
+  gap: 12px; flex-wrap: wrap; margin-bottom: 18px;
+}
+.simulab-head-l { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.simulab-head-r {
+  font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: #8a8580;
+}
+.simulab-pill {
+  display: inline-block; font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase;
+  padding: 4px 9px; border-radius: 999px; background: #1a1916; color: #f6f3ee;
+}
+.simulab-pill.accent { background: #e06b1f; color: #fff; }
+.simulab-kicker { font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: #8a8580; }
+.simulab-title {
+  display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 20px; align-items: start;
+  margin-bottom: 8px;
+}
+.simulab-title h2 {
+  font-size: clamp(40px, 6vw, 64px); line-height: 0.9; font-weight: 500;
+  margin: 0 0 10px; letter-spacing: -0.03em; color: #1a1916;
+}
+.simulab-tags { display: flex; flex-wrap: wrap; gap: 10px 14px; margin: 0; font-size: 11px;
+  letter-spacing: 0.08em; text-transform: uppercase; color: #6b6660; }
+.simulab-tags i {
+  display: inline-block; width: 7px; height: 7px; border-radius: 50%; margin-right: 6px;
+}
+.simulab-lede { margin: 6px 0 0; font-size: 18px; font-weight: 500; }
+.simulab-lede span { display: block; margin-top: 8px; color: #6b6660; font-size: 14px; font-weight: 400; }
+.simulab-lede code {
+  font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-size: 0.9em;
+}
+.simulab-stage {
+  position: relative; height: min(52vw, 460px); min-height: 260px;
+  border-radius: 16px; overflow: hidden; background: #f6f3ee; margin: 8px 0 4px;
+}
+.simulab-stage canvas { display: block; width: 100% !important; height: 100% !important; touch-action: none; }
+.simulab-stage-fallback {
+  height: 100%; display: flex; align-items: center; justify-content: center;
+  color: #8a8580; font-size: 14px;
+}
+.simulab-stage-bar {
+  display: flex; flex-wrap: wrap; gap: 8px;
+  align-items: center; margin: 8px 0 4px;
+}
+.simulab-btn {
+  font: inherit; font-size: 12px; letter-spacing: 0.04em; text-transform: uppercase;
+  background: #1a1916; color: #f6f3ee; border: 0; border-radius: 999px;
+  padding: 7px 12px; cursor: pointer;
+}
+.simulab-btn.ghost { background: #fff; color: #1a1916; border: 1px solid #d3cdc3; }
+.simulab-check {
+  font-size: 12px; color: #1a1916; background: rgba(255,255,255,0.88);
+  border: 1px solid #d3cdc3; border-radius: 999px; padding: 6px 10px;
+  display: inline-flex; align-items: center; gap: 6px;
+}
+.simulab-metrics {
+  display: grid; grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 8px 12px; margin: 18px 0 16px; padding: 4px 4px 0;
+}
+.simulab-metrics div b {
+  display: block; font-size: clamp(16px, 2vw, 26px); font-weight: 500;
+  letter-spacing: -0.03em; font-variant-numeric: tabular-nums; line-height: 1.1;
+}
+.simulab-metrics div b small { font-size: 11px; margin-left: 4px; color: #8a8580; letter-spacing: 0; }
+.simulab-metrics div em {
+  display: block; font-style: normal; font-size: 10px; letter-spacing: 0.12em;
+  text-transform: uppercase; color: #8a8580; border-bottom: 2px solid #ccc; padding: 6px 0 3px;
+}
+.simulab-metrics div span { display: block; font-size: 11px; color: #8a8580; margin-top: 4px; }
+.simulab-bottom {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 8px 0 18px;
+}
+.simulab-panel {
+  background: #efebe4; border-radius: 12px; padding: 12px 14px 10px;
+}
+.simulab-panel-h {
+  display: flex; justify-content: space-between; gap: 8px;
+  font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: #8a8580;
+  margin-bottom: 8px;
+}
+.simulab-cycle { display: grid; grid-template-columns: 1.4fr 0.8fr; gap: 8px; align-items: stretch; }
+.simulab-phases {
+  list-style: none; margin: 0; padding: 0; font-size: 10px; letter-spacing: 0.06em;
+  text-transform: uppercase; color: #8a8580;
+}
+.simulab-phases li { padding: 2px 0; }
+.simulab-phases li.on { color: #1a1916; font-weight: 600; }
+.simulab-svg { width: 100%; height: auto; display: block; }
+.simulab-cap { font-size: 12px; color: #6b6660; margin: 8px 0 0; }
+.simulab-bom {
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px 18px;
+  padding: 8px 4px 12px; border-top: 1px solid #e2dcd3;
+}
+.simulab-bom small { display: block; font-size: 11px; color: #c43b2e; letter-spacing: 0.08em; }
+.simulab-bom strong { display: block; font-size: 14px; font-weight: 600; margin: 2px 0 4px; }
+.simulab-bom p { margin: 0; font-size: 12px; color: #6b6660; }
+.simulab-foot {
+  display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+  font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: #8a8580;
+  border-top: 1px solid #e2dcd3; padding-top: 10px;
+}
+.cell-pin {
+  display: flex; align-items: center; gap: 6px; background: #fff; color: #1a1916;
+  border: 1px solid #e2dcd3; border-radius: 999px; padding: 3px 8px 3px 3px;
+  font-size: 11px; white-space: nowrap; box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+  font-family: "IBM Plex Sans", Inter, ui-sans-serif, system-ui, sans-serif;
+}
+.cell-pin b {
+  background: #c43b2e; color: #fff; border-radius: 999px; padding: 2px 6px; font-weight: 600;
+  font-size: 9px; letter-spacing: 0.06em;
+}
+
+.pi-card {
+  background: var(--panel); border: 1px solid var(--line); padding: 20px 22px; margin: 20px 0 28px;
+}
+.pi-boxes { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.pi-boxes h3 { margin-top: 0; }
+.pi-boxes ul { margin: 0; padding-left: 18px; }
+.pi-arrow { color: var(--muted); font-size: 14px; margin: 14px 0; }
+.pi-split { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.pi-split button {
+  font: inherit; text-align: left; background: var(--bg); color: var(--fg);
+  border: 1px solid var(--line); padding: 14px 16px; cursor: pointer;
+}
+.pi-split button.on { border-color: var(--accent); }
+.pi-split button.learned { opacity: 0.55; }
+.pi-split button.learned.on { opacity: 1; }
+.pi-split strong { display: block; }
+.pi-split span { display: block; color: var(--muted); font-size: 14px; }
+.pi-run { margin-top: 8px; font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ok) !important; }
+.pi-run.mute { color: var(--muted) !important; }
+.pi-note { margin: 14px 0 0; color: var(--muted); }
+.pi-note.warn { border-left: 2px solid var(--accent); padding-left: 12px; }
+
+@media (max-width: 820px) {
+  .simulab { padding: 16px 14px 12px; border-radius: 20px; }
+  .simulab-title, .simulab-bottom, .simulab-metrics, .simulab-bom, .simulab-cycle, .pi-boxes, .pi-split {
+    grid-template-columns: 1fr;
+  }
+  .simulab-metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .simulab-stage { height: 280px; }
+  .cell-pin { display: none; }
 }
 @media print {
   body { background: #fff; color: #111; }

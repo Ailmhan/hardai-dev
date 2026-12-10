@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 
 export const metadata: Metadata = { title: "Method" };
 
@@ -11,6 +12,17 @@ export default function MethodPage() {
         Hiring teams in perception and integration ask whether a detection
         becomes a pose in the robot frame, and whether the motion loop fails
         honestly. This site is built around that question.
+      </p>
+      <h2>Policy, without a trained agent</h2>
+      <p>
+        The cell already speaks observe / act. That is how a learned policy
+        would plug in later. This campaign does not train one. Transferable
+        ideas from humanoid / RL literature (Kevin Zakka’s mink and Playground
+        stack; residual vs classical; abort; sim-to-real honesty) are written
+        out on{" "}
+        <Link href="/method/policy">/method/policy</Link>
+        . Lynch &amp; Park <em>Modern Robotics</em> stays the kinematics
+        textbook on the CV.
       </p>
       <h2>What goes public</h2>
       <ul>
