@@ -2,6 +2,7 @@
 
 import dynamic from "next/dynamic";
 import { useMemo } from "react";
+import type { Data } from "plotly.js";
 import { CHART, LOOP_S, MEASURED, MOTION_S, PHASES } from "@/lib/cell/cycle";
 import { GRIP_CLOSED, GRIP_OPEN } from "@/lib/cell/kinematics";
 import { useCellCycle } from "./useCellCycle";
@@ -9,6 +10,10 @@ import { useCellCycle } from "./useCellCycle";
 const CellCanvas = dynamic(() => import("./CellScene"), {
   ssr: false,
   loading: () => <div className="simulab-stage-fallback">Loading the cell…</div>,
+});
+const LabPlotLight = dynamic(() => import("@/components/charts/LabPlotLight"), {
+  ssr: false,
+  loading: () => <div className="labplot-fallback">Loading traces…</div>,
 });
 
 const TAGS = [
@@ -275,28 +280,39 @@ function TopView({
 }
 
 function HeightChart({ t }: { t: number }) {
-  const w = 320;
-  const h = 120;
-  const pad = 18;
-  const zs = CHART.map((p) => p.z);
-  const zMin = Math.min(...zs) - 0.02;
-  const zMax = Math.max(...zs) + 0.02;
-  const x = (u: number) => pad + (u / LOOP_S) * (w - pad * 2);
-  const y = (z: number) => h - pad - ((z - zMin) / (zMax - zMin)) * (h - pad * 2);
-  const d = CHART.map((p, i) => `${i === 0 ? "M" : "L"}${x(p.t).toFixed(1)},${y(p.z).toFixed(1)}`).join(" ");
-  const playX = x(((t % LOOP_S) + LOOP_S) % LOOP_S);
+  const u = ((t % LOOP_S) + LOOP_S) % LOOP_S;
+  const data: Data[] = [
+    {
+      type: "scatter",
+      mode: "lines",
+      name: "tcp z",
+      x: CHART.map((p) => p.t),
+      y: CHART.map((p) => p.z),
+      line: { color: "#e06b1f", width: 2.4 },
+      hovertemplate: "%{x:.2f} s<br>z %{y:.3f} m<extra></extra>",
+    },
+  ];
   return (
-    <svg viewBox={`0 0 ${w} ${h}`} className="simulab-svg" role="img" aria-label="TCP height over the cycle">
-      <line x1={pad} y1={h - pad} x2={w - pad} y2={h - pad} stroke="#d3cdc3" />
-      <line x1={pad} y1={pad} x2={pad} y2={h - pad} stroke="#d3cdc3" />
-      <path d={d} fill="none" stroke="#e06b1f" strokeWidth="1.8" />
-      <line x1={playX} y1={pad} x2={playX} y2={h - pad} stroke="#1a1916" strokeDasharray="2 3" />
-      <text x={pad} y={12} fontSize="9" fill="#8a8580">
-        z (m)
-      </text>
-      <text x={w - pad} y={h - 4} textAnchor="end" fontSize="9" fill="#8a8580">
-        {LOOP_S.toFixed(1)} s
-      </text>
-    </svg>
+    <LabPlotLight
+      data={data}
+      height={180}
+      layout={{
+        showlegend: false,
+        xaxis: { title: { text: "t (s)" }, range: [0, LOOP_S] },
+        yaxis: { title: { text: "z (m)" } },
+        shapes: [
+          {
+            type: "line",
+            x0: u,
+            x1: u,
+            y0: 0,
+            y1: 1,
+            yref: "paper",
+            line: { color: "#1a1916", width: 1, dash: "dot" },
+          },
+        ],
+        margin: { t: 16, r: 12, b: 40, l: 48 },
+      }}
+    />
   );
 }

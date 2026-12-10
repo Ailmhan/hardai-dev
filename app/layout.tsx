@@ -1,19 +1,33 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { Inter, JetBrains_Mono } from "next/font/google";
+import { BrandMark } from "@/components/BrandMark";
 import "./globals.css";
+
+const inter = Inter({
+  subsets: ["latin"],
+  variable: "--font-sans",
+  display: "swap",
+});
+
+const mono = JetBrains_Mono({
+  subsets: ["latin"],
+  variable: "--font-mono",
+  display: "swap",
+});
 
 const site = "https://hardai.dev";
 
 export const metadata: Metadata = {
   metadataBase: new URL(site),
   title: {
-    default: "Alimhan Nurekenov — HardAI",
+    default: "HardAI — Alimhan Nurekenov",
     template: "%s — HardAI",
   },
   description:
-    "Perception and integration for robots that ship. Public ROS 2 cell, Gymnasium plant, honest PPO curve. Relocating on-site to the EU; sponsorship required.",
+    "ROS 2 Jazzy perception to a PoseStamped in base_link (31.5 ms), classical PickPolicy with abort, Gymnasium plant, PPO that did not place. On-site EU; sponsorship required.",
   openGraph: {
-    title: "Alimhan Nurekenov — HardAI",
+    title: "HardAI — Alimhan Nurekenov",
     description:
       "Public ROS 2 pick cell, Gymnasium cup-pick env, PPO curve that did not place.",
     url: site,
@@ -42,9 +56,18 @@ const jsonLd = {
   ],
 };
 
+const NAV = [
+  { href: "/work", label: "Work" },
+  { href: "/work/ros2-perception-target/cell", label: "Cell" },
+  { href: "/work/ros2-perception-target/eval", label: "Eval" },
+  { href: "/method", label: "Method" },
+  { href: "/about", label: "About" },
+  { href: "/contact", label: "Contact" },
+];
+
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en">
+    <html lang="en" className={`${inter.variable} ${mono.variable}`}>
       <body>
         <script
           type="application/ld+json"
@@ -53,33 +76,30 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <div className="wrap">
           <header className="top">
             <Link className="brand" href="/">
-              HardAI
+              <BrandMark />
+              <span>HardAI</span>
             </Link>
             <nav>
-              <Link href="/work">Work</Link>
-              <Link href="/work/ros2-perception-target">Case</Link>
-              <Link href="/work/ros2-perception-target/cell">Cell</Link>
-              <Link href="/work/ros2-perception-target/eval">Eval</Link>
-              <Link href="/method">Method</Link>
-              <Link href="/method/policy">Policy</Link>
-              <Link href="/method/research">Notes</Link>
-              <Link href="/about">About</Link>
-              <Link href="/contact">Contact</Link>
+              {NAV.map((n) => (
+                <Link key={n.href} href={n.href}>
+                  {n.label}
+                </Link>
+              ))}
             </nav>
           </header>
           {children}
           <footer>
             <nav>
-              <Link href="/work">Work</Link>
-              <Link href="/method">Method</Link>
-              <Link href="/method/research">Notes</Link>
-              <Link href="/about">About</Link>
-              <Link href="/contact">Contact</Link>
+              {NAV.map((n) => (
+                <Link key={n.href} href={n.href}>
+                  {n.label}
+                </Link>
+              ))}
               <Link href="/legal">Legal</Link>
               <a href="https://github.com/Ailmhan/ros2-perception-target">ROS 2</a>
               <a href="https://github.com/Ailmhan/cell-gym">cell-gym</a>
             </nav>
-            Astana area · will relocate on-site · sponsorship required ·{" "}
+            Astana area · on-site EU · sponsorship required ·{" "}
             <a href="mailto:alimhannurekenov@gmail.com">alimhannurekenov@gmail.com</a>
           </footer>
         </div>

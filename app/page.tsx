@@ -1,38 +1,59 @@
 import Link from "next/link";
+import { BridgeConsole } from "@/components/BridgeConsole";
+
+const IN_GRAPH = [
+  { id: "ROS 2 Jazzy", d: "ament_python graph, Ubuntu 24.04" },
+  { id: "TF2", d: "base_link → target" },
+  { id: "vision_msgs", d: "Detection2DArray, cup=41" },
+  { id: "std_srvs", d: "/cell/abort Trigger" },
+  { id: "YOLOv8n", d: "CPU, not fine-tuned, 28.9 ms" },
+  { id: "PickPolicy", d: "FSM + IK, observe/act" },
+  { id: "Gymnasium", d: "CellPick-v0, same contract" },
+  { id: "MuJoCo", d: "kinematic attach, not contact" },
+];
+
+const NOT_IN_GRAPH = ["UART", "SPI", "I2C", "CAN", "WebRTC", "Isaac", "MoveIt"];
 
 export default function Home() {
   return (
     <main>
-      <p className="meta">Alimhan Nurekenov · perception &amp; integration</p>
-      <h1>Software that turns a detection into a target a robot can use.</h1>
-      <p className="lead">
-        AI architect, eight years of production ML. Moving into on-site robotics
-        software in Europe. Public proof is a stack, not one repo: ROS 2 Jazzy
-        perception, a Gymnasium plant with the same observe / act contract, and
-        one PPO run that learned a curve and did not place. Not a commissioned
-        cell. Not a trained humanoid.
-      </p>
-      <p>
-        <Link className="btn" href="/work/ros2-perception-target">
-          ROS 2 case
-        </Link>
-        <Link className="btn ghost" href="/work/cell-gym">
-          ML env
-        </Link>
-        <Link className="btn ghost" href="/work/ppo-pick">
-          PPO numbers
-        </Link>
-        <Link className="btn ghost" href="/work/ros2-perception-target/eval">
-          Eval HUD
-        </Link>
-      </p>
+      <p className="meta">Alimhan Nurekenov · perception / integration · Astana</p>
+      <div className="hero">
+        <div>
+          <h1>
+            JPEG in, <span className="mono">PoseStamped</span> in{" "}
+            <span className="mono">base_link</span> at 31.5&nbsp;ms, then a policy
+            that can abort.
+          </h1>
+          <p className="lead">
+            Off-the-shelf YOLOv8n (class cup) → pinhole point → TF target →
+            classical <span className="mono">PickPolicy</span> (workspace gate, table
+            snap, IK + jitter, <span className="mono">/cell/abort</span>). Same
+            observe/act boxes on a Gymnasium plant. PPO ran 400k CPU steps and
+            placed 0/20. Classical 19/20. Not a commissioned cell.
+          </p>
+          <p>
+            <Link className="btn" href="/work/ros2-perception-target/cell">
+              Open the cell
+            </Link>
+            <Link className="btn ghost" href="/work/ros2-perception-target/eval">
+              Eval HUD
+            </Link>
+            <a className="btn ghost" href="https://github.com/Ailmhan/ros2-perception-target">
+              Clone ROS 2
+            </a>
+          </p>
+        </div>
+        <BridgeConsole />
+      </div>
+
       <div className="metrics four">
         <div>
           <b>31.5 ms</b>
-          <span>image → pose, mean of 10 warm trials</span>
+          <span>image → PoseStamped, n=10 warm</span>
         </div>
         <div>
-          <b>7.8 s</b>
+          <b>7800 ms</b>
           <span>ROS pick cycle, 10/10 scripted</span>
         </div>
         <div>
@@ -41,71 +62,66 @@ export default function Home() {
         </div>
         <div>
           <b>0 / 20</b>
-          <span>PPO place after 400k CPU steps</span>
+          <span>PPO place after 400k steps</span>
         </div>
       </div>
-      <p className="meta">For hiring teams</p>
-      <div className="grid-2">
-        <div className="panel">
-          <h3>Who this packet is for</h3>
-          <p>
-            Perception / integration seats at companies that ship robots, or a
-            software-heavy forward-deployed role. Germany or the Netherlands,
-            on-site. Sponsorship required. I will relocate.
-          </p>
-        </div>
-        <div className="panel">
-          <h3>Who this is not for</h3>
-          <p>
-            Mechanical installation, cell commissioning, or a remote software
-            job from Kazakhstan. Remote only covers a visa delay before I am on
-            site. I have not commissioned an industrial cell.
-          </p>
-        </div>
+
+      <h2 className="spec-h">In the public graph</h2>
+      <div className="spec-grid">
+        {IN_GRAPH.map((s) => (
+          <div key={s.id} className="spec">
+            <b className="mono">{s.id}</b>
+            <span>{s.d}</span>
+          </div>
+        ))}
       </div>
+      <p className="meta spec-out">
+        Not in this packet: {NOT_IN_GRAPH.join(" · ")}
+      </p>
+
+      <div className="bus" aria-hidden="true">
+        <span>image_raw</span>
+        <i />
+        <span>detections</span>
+        <i />
+        <span>target TF</span>
+        <i />
+        <span>PickPolicy</span>
+        <i />
+        <span>joint_states</span>
+      </div>
+
       <Link className="card" href="/work/ros2-perception-target">
-        <img
-          src="/pick-cell.jpg"
-          alt="RViz pick cell: arm, PICK and PLACE markers, cup detection"
-        />
+        <img src="/pick-cell.jpg" alt="RViz pick cell: arm, PICK and PLACE markers, cup detection" />
         <div>
-          <p className="meta">Case study · ROS 2 Jazzy · Ubuntu 24.04</p>
-          <h2>Vision-guided pick on a table</h2>
+          <p className="meta">ROS 2 Jazzy · Ubuntu 24.04 · MIT</p>
+          <h2>Vision-guided pick</h2>
           <p>
-            Off-the-shelf YOLOv8n, one class (cup), TF target, classical
-            <span className="mono"> PickPolicy</span>. Cloneable perception
-            proof. Motion is scripted. Numbers from 10 Dec 2026.
+            Detector → pose in the robot frame → FSM + IK. Clone it, launch it,
+            echo <span className="mono">/perception/target</span>.
           </p>
-          <span className="btn">Read the case →</span>
+          <span className="btn">Case</span>
         </div>
       </Link>
       <Link className="card" href="/work/cell-gym">
-        <img
-          src="/env_place.png"
-          alt="MuJoCo tabletop cup-pick stand-in"
-        />
+        <img src="/env_place.png" alt="MuJoCo tabletop cup-pick stand-in" />
         <div>
-          <p className="meta">Case study · Gymnasium · MuJoCo</p>
-          <h2>The plant a policy can train in</h2>
+          <p className="meta">Gymnasium · MuJoCo</p>
+          <h2>Plant a policy can train in</h2>
           <p>
-            Same pose / joints / gripper contract. Residual-on-IK action.
-            <span className="mono"> pip install</span> and{" "}
-            <span className="mono">python train.py --dry-run</span>. Not the ROS
+            Same pose / joints / gripper contract. Residual-on-IK. Not the ROS
             cell.
           </p>
-          <span className="btn">Open env →</span>
+          <span className="btn">Env</span>
         </div>
       </Link>
       <Link className="card" href="/work/ppo-pick">
         <img src="/ppo_curve.png" alt="PPO dense return curve on CellPick-v0" />
         <div>
-          <p className="meta">Case study · PPO · CPU</p>
-          <h2>400k steps. Place success 0.</h2>
-          <p>
-            Return −207 → +413. Deterministic eval 0/20. Classical baseline
-            19/20 on the same plant. Published failure, not a production policy.
-          </p>
-          <span className="btn">Open the curve →</span>
+          <p className="meta">SB3 PPO · CPU · Plotly traces</p>
+          <h2>400k steps. Place 0/20.</h2>
+          <p>Return −207 → +413. Classical baseline 19/20. Published miss.</p>
+          <span className="btn">Curve</span>
         </div>
       </Link>
     </main>
