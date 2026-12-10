@@ -24,23 +24,24 @@ export default function LabPlotInner({
   className,
   revision,
 }: Props) {
+  const { scene: darkScene, ...darkRest } = plotlyDark;
+  const merged: Partial<Layout> = {
+    ...darkRest,
+    ...layout,
+    height,
+    autosize: true,
+    xaxis: { ...plotlyDark.xaxis, ...layout?.xaxis },
+    yaxis: { ...plotlyDark.yaxis, ...layout?.yaxis },
+    uirevision: "hardai-lab",
+  };
+  if (layout?.yaxis2) merged.yaxis2 = layout.yaxis2;
+  if (layout?.scene) merged.scene = { ...darkScene, ...layout.scene };
+
   return (
     <div className={className ?? "labplot"}>
       <Plot
         data={data}
-        layout={{
-          ...plotlyDark,
-          ...layout,
-          height,
-          autosize: true,
-          xaxis: { ...plotlyDark.xaxis, ...layout?.xaxis },
-          yaxis: { ...plotlyDark.yaxis, ...layout?.yaxis },
-          yaxis2: layout?.yaxis2,
-          scene: layout?.scene
-            ? { ...plotlyDark.scene, ...layout.scene }
-            : plotlyDark.scene,
-          uirevision: "hardai-lab",
-        }}
+        layout={merged}
         config={{ ...plotlyConfig, ...config }}
         revision={revision}
         useResizeHandler
