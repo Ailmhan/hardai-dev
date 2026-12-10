@@ -54,22 +54,21 @@ export function PolicyCompare() {
           onClick={() => setRoute("learned")}
         >
           <strong>Learned π</strong>
-          <span>same observe / act</span>
-          <span className="pi-run mute">not trained</span>
+          <span>residual-on-IK in cell-gym</span>
+          <span className="pi-run mute">trained in sim · 0/20 place</span>
         </button>
       </div>
       {route === "classical" ? (
         <p className="pi-note">
-          Recruiter-facing: “policy” here is PickPolicy. Workspace gate, table
-          snap, closed-form IK with XY jitter, cosine interpolation, abort →
-          home. Zero learned weights.
+          Recruiter-facing: on the ROS cell, “policy” is PickPolicy. Workspace
+          gate, table snap, closed-form IK with XY jitter, cosine interpolation,
+          abort → home. That is what the launch file runs.
         </p>
       ) : (
         <p className="pi-note warn">
-          No PPO, no imitation checkpoint, no Isaac run. A learned policy would
-          consume the same observation and emit the same action, still behind{" "}
-          <span className="mono">/cell/abort</span>. The public letter still
-          says “I have not trained a robot policy.”
+          PPO on CellPick-v0, 400k CPU steps, residual-on-IK. Dense return −207
+          → +413. Place 0/20. Classical 19/20 on the same plant. Not behind{" "}
+          <span className="mono">/cell/abort</span>. Not a production policy.
         </p>
       )}
     </div>

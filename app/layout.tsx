@@ -11,11 +11,11 @@ export const metadata: Metadata = {
     template: "%s — HardAI",
   },
   description:
-    "Perception and integration for robots that ship. Public ROS 2 Jazzy case study. Relocating on-site to the EU; sponsorship required.",
+    "Perception and integration for robots that ship. Public ROS 2 cell, Gymnasium plant, honest PPO curve. Relocating on-site to the EU; sponsorship required.",
   openGraph: {
     title: "Alimhan Nurekenov — HardAI",
     description:
-      "Public ROS 2 pick cell: detection → pose in the robot frame → classical pick policy.",
+      "Public ROS 2 pick cell, Gymnasium cup-pick env, PPO curve that did not place.",
     url: site,
     siteName: "HardAI",
     type: "website",
@@ -37,6 +37,7 @@ const jsonLd = {
   sameAs: [
     "https://github.com/Ailmhan",
     "https://github.com/Ailmhan/ros2-perception-target",
+    "https://github.com/Ailmhan/cell-gym",
     "https://www.linkedin.com/in/alimhan-nurekenov-568a111ba/",
   ],
 };
@@ -60,6 +61,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
               <Link href="/work/ros2-perception-target/cell">Cell</Link>
               <Link href="/method">Method</Link>
               <Link href="/method/policy">Policy</Link>
+              <Link href="/method/research">Notes</Link>
               <Link href="/about">About</Link>
               <Link href="/contact">Contact</Link>
             </nav>
@@ -69,10 +71,12 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             <nav>
               <Link href="/work">Work</Link>
               <Link href="/method">Method</Link>
+              <Link href="/method/research">Notes</Link>
               <Link href="/about">About</Link>
               <Link href="/contact">Contact</Link>
               <Link href="/legal">Legal</Link>
-              <a href="https://github.com/Ailmhan/ros2-perception-target">ROS 2 repo</a>
+              <a href="https://github.com/Ailmhan/ros2-perception-target">ROS 2</a>
+              <a href="https://github.com/Ailmhan/cell-gym">cell-gym</a>
             </nav>
             Astana area · will relocate on-site · sponsorship required ·{" "}
             <a href="mailto:alimhannurekenov@gmail.com">alimhannurekenov@gmail.com</a>

@@ -7,48 +7,64 @@ export default function MethodPage() {
   return (
     <article>
       <p className="meta">Method</p>
-      <h1>Show the cell loop. Do not inflate it.</h1>
+      <h1>Show the cell loop. Publish the curve. Do not inflate it.</h1>
       <p className="lead">
         Hiring teams in perception and integration ask whether a detection
-        becomes a pose in the robot frame, and whether the motion loop fails
-        honestly. This site is built around that question.
+        becomes a pose in the robot frame, whether the motion loop fails
+        honestly, and whether a learned policy — if one exists — is measured.
       </p>
-      <h2>Policy, without a trained agent</h2>
+      <h2>Three public pieces</h2>
+      <ul>
+        <li>
+          <Link href="/work/ros2-perception-target">ROS 2 cell</Link> — detector
+          → TF → classical <span className="mono">PickPolicy</span>. Cloneable
+          perception proof.
+        </li>
+        <li>
+          <Link href="/work/cell-gym">cell-gym</Link> — Gymnasium / MuJoCo plant
+          with the same observe / act contract.
+        </li>
+        <li>
+          <Link href="/work/ppo-pick">PPO run</Link> — 400k CPU steps, return
+          rose, place success 0/20. Classical 19/20 on that plant.
+        </li>
+      </ul>
+      <h2>Policy</h2>
       <p>
-        The cell already speaks observe / act. That is how a learned policy
-        would plug in later. This campaign does not train one. Transferable
-        ideas from humanoid / RL literature (Kevin Zakka’s mink and Playground
-        stack; residual vs classical; abort; sim-to-real honesty) are written
-        out on{" "}
-        <Link href="/method/policy">/method/policy</Link>
-        . Lynch &amp; Park <em>Modern Robotics</em> stays the kinematics
-        textbook on the CV.
+        The cell already speaks observe / act. PPO fills the same boxes in
+        residual-on-IK form and does not beat the FSM. Transferable ideas from
+        Kevin Zakka’s mink / Playground stack, Lynch &amp; Park, and SB3 are
+        written on <Link href="/method/policy">/method/policy</Link> and{" "}
+        <Link href="/method/research">/method/research</Link>.
       </p>
       <h2>What goes public</h2>
       <ul>
         <li>Cloneable ROS 2 Jazzy code with a launch file and pytest.</li>
-        <li>Measured numbers from the machine that built the repo, with date and hardware.</li>
-        <li>A classical policy with the same observe/act split a learned policy would use later.</li>
+        <li>
+          A Gymnasium env: <span className="mono">pip install</span> and{" "}
+          <span className="mono">python train.py --dry-run</span>.
+        </li>
+        <li>Measured numbers with date and hardware, including failed pick rates.</li>
         <li>An explicit “what this is not” list on every case.</li>
       </ul>
       <h2>What does not go public</h2>
       <ul>
-        <li>Trained robot policies. There are none to show.</li>
-        <li>A dump of 50+ GitHub repos that are not this cell.</li>
+        <li>A production robot policy. There isn’t one.</li>
+        <li>A dump of 50+ GitHub repos that are not this stack.</li>
         <li>Backdated git. Commits are dated when they landed.</li>
-        <li>Isaac Sim or Gazebo as a substitute for a TF target you can echo.</li>
+        <li>Isaac Sim as a substitute for a TF target you can echo.</li>
       </ul>
       <h2>Letters</h2>
       <p>
-        Cold mail waits until the public repo has real commits across more than
-        one day and the case study URL is stable. A one-day-old repository is
-        not sent to a CEO.
+        Cold mail waits until public git has real commits across more than one
+        day and the case URLs are stable. The letter must match the PPO JSON:
+        algo, steps, reward, what failed. It must not say “I have not trained a
+        robot policy” anymore — that line is obsolete as of this run.
       </p>
-      <h2>Stack for the cell</h2>
+      <h2>Stack</h2>
       <p>
-        ROS 2 Jazzy, Ubuntu 24.04, Ultralytics YOLOv8n (COCO, class cup), TF2,
-        vision_msgs, ament_python, GitHub Actions. The website is Next.js 15 on
-        Vercel at this domain.
+        ROS 2 Jazzy, Ubuntu 24.04, Ultralytics YOLOv8n, TF2. Env: MuJoCo 4,
+        Gymnasium, SB3 PPO, CPU PyTorch. Site: Next.js 15 on Vercel.
       </p>
     </article>
   );

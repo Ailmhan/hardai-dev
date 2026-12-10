@@ -255,7 +255,7 @@ video { width: 100%; border: 1px solid var(--line); background: #000; margin: 16
   border: 1px solid var(--line); padding: 14px 16px; cursor: pointer;
 }
 .pi-split button.on { border-color: var(--accent); }
-.pi-split button.learned { opacity: 0.55; }
+.pi-split button.learned { opacity: 0.88; }
 .pi-split button.learned.on { opacity: 1; }
 .pi-split strong { display: block; }
 .pi-split span { display: block; color: var(--muted); font-size: 14px; }

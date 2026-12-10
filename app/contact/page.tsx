@@ -29,16 +29,18 @@ export default function ContactPage() {
             <a href="https://github.com/Ailmhan/ros2-perception-target">
               ros2-perception-target
             </a>
+            <br />
+            <a href="https://github.com/Ailmhan/cell-gym">cell-gym</a>
           </p>
         </div>
       </div>
       <h2>What to attach</h2>
       <ul>
-        <li>This site’s case URL: /work/ros2-perception-target</li>
-        <li>Interactive cell: /work/ros2-perception-target/cell</li>
-        <li>Policy note: /method/policy</li>
-        <li>The public repo, not a zip of private code</li>
-        <li>The measured tables, not a claim of a commissioned cell</li>
+        <li>ROS case: /work/ros2-perception-target</li>
+        <li>Gymnasium env: /work/cell-gym</li>
+        <li>PPO numbers: /work/ppo-pick (0/20 place; classical 19/20)</li>
+        <li>Research notes: /method/research</li>
+        <li>The public repos, not a zip of private code</li>
       </ul>
       <p>
         Location: Astana area, Kazakhstan. Target: on-site in Germany or the

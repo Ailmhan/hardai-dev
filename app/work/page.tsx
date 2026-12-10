@@ -7,10 +7,10 @@ export default function WorkIndex() {
   return (
     <article>
       <p className="meta">Work</p>
-      <h1>Public artifacts, not a dump of private repos.</h1>
+      <h1>Three public artifacts. Not a dump of fifty repos.</h1>
       <p className="lead">
-        One case study is live. More will be added only when they are cloneable
-        and measured. GitHub history is not rewritten.
+        Perception cell, Gymnasium plant, one PPO run with a real curve. GitHub
+        history is not rewritten. Nothing here is a commissioned arm.
       </p>
       <Link className="card" href="/work/ros2-perception-target">
         <img src="/pick-cell.jpg" alt="RViz pick cell" />
@@ -26,12 +26,41 @@ export default function WorkIndex() {
           <span className="btn">Open case →</span>
         </div>
       </Link>
+      <Link className="card" href="/work/cell-gym">
+        <img src="/env_reset.png" alt="MuJoCo cell-gym plant" />
+        <div>
+          <span className="tag">Gymnasium</span>
+          <span className="tag">MuJoCo</span>
+          <span className="tag">Observe / act</span>
+          <h2>Tabletop cup-pick env</h2>
+          <p>
+            Same contract as <span className="mono">PickPolicy</span>. Residual-on-IK.
+            Classical 19/20 on this plant. Not the ROS cell.
+          </p>
+          <span className="btn">Open env →</span>
+        </div>
+      </Link>
+      <Link className="card" href="/work/ppo-pick">
+        <img src="/ppo_curve.png" alt="PPO learning curve" />
+        <div>
+          <span className="tag">PPO</span>
+          <span className="tag">CPU</span>
+          <span className="tag">Honest failure</span>
+          <h2>PPO on CellPick-v0</h2>
+          <p>
+            400k steps, return −207 → +413, place 0/20. Classical still wins.
+            Checkpoint 173 KB.
+          </p>
+          <span className="btn">Open curve →</span>
+        </div>
+      </Link>
       <p>
-        Interactive 3D of the same cell (scripted 7.8 s cycle, not a real arm):{" "}
+        Interactive 3D of the ROS cell (scripted 7.8 s cycle, not a real arm):{" "}
         <Link href="/work/ros2-perception-target/cell">
           /work/ros2-perception-target/cell
         </Link>
-        .
+        . Notes on what we actually read:{" "}
+        <Link href="/method/research">/method/research</Link>.
       </p>
       <h2>Not listed here</h2>
       <ul>

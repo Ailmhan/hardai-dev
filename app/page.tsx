@@ -7,20 +7,21 @@ export default function Home() {
       <h1>Software that turns a detection into a target a robot can use.</h1>
       <p className="lead">
         AI architect, eight years of production ML. Moving into on-site robotics
-        software in Europe. The public proof is a ROS 2 Jazzy cell: cup in the
-        camera, pose in <span className="mono">base_link</span>, then a classical
-        pick policy. Not a trained robot policy. Not a commissioned cell.
+        software in Europe. Public proof is a stack, not one repo: ROS 2 Jazzy
+        perception, a Gymnasium plant with the same observe / act contract, and
+        one PPO run that learned a curve and did not place. Not a commissioned
+        cell. Not a trained humanoid.
       </p>
       <p>
         <Link className="btn" href="/work/ros2-perception-target">
-          Open the case study
+          ROS 2 case
         </Link>
-        <Link className="btn ghost" href="/work/ros2-perception-target/cell">
-          Interactive cell
+        <Link className="btn ghost" href="/work/cell-gym">
+          ML env
         </Link>
-        <a className="btn ghost" href="https://github.com/Ailmhan/ros2-perception-target">
-          Clone the repo
-        </a>
+        <Link className="btn ghost" href="/work/ppo-pick">
+          PPO numbers
+        </Link>
       </p>
       <div className="metrics four">
         <div>
@@ -29,15 +30,15 @@ export default function Home() {
         </div>
         <div>
           <b>7.8 s</b>
-          <span>pick cycle, 10/10 scripted home-to-home</span>
+          <span>ROS pick cycle, 10/10 scripted</span>
         </div>
         <div>
-          <b>1.00 / 0.87</b>
-          <span>precision / recall on 30 held-out stills</span>
+          <b>19 / 20</b>
+          <span>classical PickPolicy in MuJoCo</span>
         </div>
         <div>
-          <b>FSM + IK</b>
-          <span>observe / act policy, abort, diagnostics</span>
+          <b>0 / 20</b>
+          <span>PPO place after 400k CPU steps</span>
         </div>
       </div>
       <p className="meta">For hiring teams</p>
@@ -69,11 +70,39 @@ export default function Home() {
           <h2>Vision-guided pick on a table</h2>
           <p>
             Off-the-shelf YOLOv8n, one class (cup), TF target, classical
-            <span className="mono"> PickPolicy</span> with workspace gate, IK
-            jitter, abort, and diagnostics. Numbers from the machine that built
-            the repo, 10 Dec 2026.
+            <span className="mono"> PickPolicy</span>. Cloneable perception
+            proof. Motion is scripted. Numbers from 10 Dec 2026.
           </p>
           <span className="btn">Read the case →</span>
+        </div>
+      </Link>
+      <Link className="card" href="/work/cell-gym">
+        <img
+          src="/env_place.png"
+          alt="MuJoCo tabletop cup-pick stand-in"
+        />
+        <div>
+          <p className="meta">Case study · Gymnasium · MuJoCo</p>
+          <h2>The plant a policy can train in</h2>
+          <p>
+            Same pose / joints / gripper contract. Residual-on-IK action.
+            <span className="mono"> pip install</span> and{" "}
+            <span className="mono">python train.py --dry-run</span>. Not the ROS
+            cell.
+          </p>
+          <span className="btn">Open env →</span>
+        </div>
+      </Link>
+      <Link className="card" href="/work/ppo-pick">
+        <img src="/ppo_curve.png" alt="PPO dense return curve on CellPick-v0" />
+        <div>
+          <p className="meta">Case study · PPO · CPU</p>
+          <h2>400k steps. Place success 0.</h2>
+          <p>
+            Return −207 → +413. Deterministic eval 0/20. Classical baseline
+            19/20 on the same plant. Published failure, not a production policy.
+          </p>
+          <span className="btn">Open the curve →</span>
         </div>
       </Link>
     </main>

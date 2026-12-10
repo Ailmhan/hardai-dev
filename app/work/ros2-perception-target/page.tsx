@@ -151,11 +151,10 @@ pick_place    →  PickPolicy.act()        (classical; not learned)
       </table>
       </div>
       <p>
-        Why this and not a trained policy: the seats this campaign targets are
-        perception and integration. A one-week RL run on a URDF would not survive
-        a cell question and would contradict the letter (“I have not trained a
-        robot policy”). The same observe/act split is how a learned policy would
-        plug in later. Details in the repo:{" "}
+        This launch file still runs classical <span className="mono">PickPolicy</span>.
+        A learned residual was trained in a sister plant (
+        <Link href="/work/ppo-pick">PPO, 400k steps, 0/20 place</Link>
+        ). That does not replace this graph. Details in the repo:{" "}
         <a href="https://github.com/Ailmhan/ros2-perception-target/blob/main/docs/POLICY.md">
           docs/POLICY.md
         </a>
@@ -218,7 +217,10 @@ pick_place    →  PickPolicy.act()        (classical; not learned)
           Not a real arm. <span>The URDF is a stand-in. No force, no commissioned cell.</span>
         </li>
         <li>
-          Not a trained policy. <span>No RL, no imitation checkpoint.</span>
+          Not the PPO plant.{" "}
+          <span>
+            This repo has no RL weights. PPO lives in cell-gym; it did not place.
+          </span>
         </li>
         <li>
           Not Isaac Sim, Gazebo, or MoveIt.

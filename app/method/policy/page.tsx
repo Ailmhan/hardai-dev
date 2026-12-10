@@ -3,20 +3,21 @@ import Link from "next/link";
 import { PolicyCompare } from "@/components/method/PolicyCompare";
 
 export const metadata: Metadata = {
-  title: "Policy: classical now",
+  title: "Policy: classical vs PPO",
   description:
-    "PickPolicy is observe/act (FSM+IK), not a trained robot policy. Transferable ideas from humanoid/RL literature — without weights.",
+    "PickPolicy is FSM+IK on the ROS cell. A PPO residual was trained in cell-gym: 400k steps, 0/20 place. Same observe/act boxes.",
 };
 
 export default function PolicyPage() {
   return (
     <article>
       <p className="meta">Method · policy</p>
-      <h1>Classical observe / act. Learned later, not this campaign.</h1>
+      <h1>Classical observe / act. PPO filled the same boxes and lost.</h1>
       <p className="lead">
-        On this packet, “policy” means <span className="mono">PickPolicy</span>:
-        a finite-state pick with inverse kinematics. It is the same interface a
-        learned policy would have. There is no checkpoint.
+        On the ROS cell, “policy” means <span className="mono">PickPolicy</span>:
+        a finite-state pick with inverse kinematics. In{" "}
+        <Link href="/work/cell-gym">cell-gym</Link> the same boxes take a
+        residual-on-IK action. PPO was actually trained. It did not place.
       </p>
 
       <h2>What runs</h2>
@@ -40,10 +41,11 @@ export default function PolicyPage() {
       <h2>Why this, for these seats</h2>
       <p>
         The EU roles this campaign targets are perception and integration, not
-        “RL engineer.” A one-week PPO run on a URDF would not survive a cell
-        question, and it would contradict the letter: “I have not trained a
-        robot policy.” The honest artifact is a graph you can clone, a TF
-        target you can echo, and a motion loop that fails to home.
+        “RL engineer.” The ROS cell still runs FSM + IK. The honest extra
+        artifact is a Gymnasium plant plus a PPO curve whose place rate is{" "}
+        <strong>0 / 20</strong>. That does not contradict the letter if the
+        letter quotes those numbers. It would, if we claimed a production
+        policy. Details: <Link href="/work/ppo-pick">/work/ppo-pick</Link>.
       </p>
 
       <h2>What transfers from humanoid / RL literature</h2>
@@ -53,8 +55,7 @@ export default function PolicyPage() {
         Berkeley): mink (differential IK), MuJoCo Playground, Menagerie, and a
         2026 thesis on the sim-to-real pipeline. Rigid-body kinematics on the CV
         is already <strong>Lynch &amp; Park, Modern Robotics</strong> — a
-        different book. Five ideas transfer onto this cell without training
-        anything:
+        different book.         Five ideas transferred; PPO was then trained on the residual box:
       </p>
       <ol>
         <li>
@@ -66,9 +67,9 @@ export default function PolicyPage() {
         <li>
           <strong>Classical IK is a base policy, not a substitute for residual learning later.</strong>{" "}
           Residual control (e.g. PianoMime, Johannink et al.) writes{" "}
-          <span className="mono">a = IK(g) + π_θ(s)</span>. The residual is the
-          later plug-in. We did not train one. Closed-form tool-down IK is what
-          runs.
+          <span className="mono">a = IK(g) + π_θ(s)</span>. Closed-form tool-down
+          IK is what the ROS cell runs. π_θ was trained in cell-gym (PPO, 400k
+          steps) and did not place.
         </li>
         <li>
           <strong>Abort is part of the action, not a slide.</strong> Humanoid
@@ -96,16 +97,18 @@ export default function PolicyPage() {
       <h2>What was rejected</h2>
       <ul className="not-list">
         <li>
-          Training PPO / Isaac / mjlab on this URDF.{" "}
-          <span>No weights in the repo. No “I trained a humanoid.”</span>
+          Calling the PPO zip a production policy or a humanoid.{" "}
+          <span>
+            Weights exist in cell-gym (173 KB). Place 0/20. No Isaac.
+          </span>
         </li>
         <li>
           Whole-body locomotion or Atlas-style WBC.{" "}
           <span>Wrong product, wrong seat, no robot.</span>
         </li>
         <li>
-          Claiming mink or MuJoCo Playground runs in this cell.{" "}
-          <span>Ideas transferred. Libraries not used.</span>
+          Claiming mink or MuJoCo Playground runs here.{" "}
+          <span>Ideas transferred. Libraries not imported.</span>
         </li>
         <li>
           Treating JPEG + URDF as sim-to-real.{" "}
@@ -143,9 +146,11 @@ export default function PolicyPage() {
       <p>
         <Link href="/work/ros2-perception-target/cell">Interactive cell</Link>
         {" · "}
-        <Link href="/work/ros2-perception-target">Case study</Link>
+        <Link href="/work/cell-gym">Env</Link>
         {" · "}
-        <Link href="/method">Method</Link>
+        <Link href="/work/ppo-pick">PPO</Link>
+        {" · "}
+        <Link href="/method/research">Notes</Link>
       </p>
     </article>
   );

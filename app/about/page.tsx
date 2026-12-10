@@ -47,16 +47,18 @@ export default function AboutPage() {
         <a href="https://github.com/Ailmhan/ros2-perception-target">
           ros2-perception-target
         </a>
-        : detector → pose in the robot frame → classical pick policy. Textbook
-        kinematics otherwise. One ESP32 talking display, not a robot. No trained
-        robot policy. No industrial cell commissioning.
+        : detector → pose in the robot frame → classical pick policy.{" "}
+        <a href="https://github.com/Ailmhan/cell-gym">cell-gym</a>: Gymnasium /
+        MuJoCo plant, same observe / act contract. PPO, 400k CPU steps, place
+        0/20; classical 19/20 on that plant. Textbook kinematics otherwise. One
+        ESP32 talking display, not a robot. No industrial cell commissioning.
       </p>
 
       <h2>Eight years</h2>
       <p>
         Production ML and product software, not eight years of shipping cells.
-        The public robotics artifact is the ROS 2 repository linked above. It is
-        new. Do not treat it as a multi-year cell log.
+        The public robotics artifacts are the two repositories linked above. They
+        are new. Do not treat them as a multi-year cell log.
       </p>
     </article>
   );
