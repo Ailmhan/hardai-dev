@@ -68,6 +68,25 @@ p.lead { font-size: 16px; color: var(--muted); max-width: 38rem; }
   display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 28px; align-items: start;
   padding: 36px 0 8px;
 }
+.home-stage {
+  margin: 28px 0 8px; border: 1px solid var(--line); background: #eceae6; border-radius: 2px;
+}
+.home-stage-view { height: min(58vw, 520px); min-height: 280px; }
+.home-stage-fallback, .simulab-stage-fallback {
+  height: 100%; display: grid; place-items: center; color: #52525b;
+  font-family: var(--font-mono), monospace; font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase;
+}
+.home-stage-bar {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 10px;
+  padding: 8px 10px; background: #09090b; color: #a1a1aa; border-top: 1px solid #27272a;
+  font-family: var(--font-mono), monospace; font-size: 12px;
+}
+.home-stage-bar button {
+  font: inherit; background: transparent; color: #fafafa; border: 1px solid #27272a;
+  padding: 4px 8px; cursor: pointer; border-radius: 2px;
+}
+.home-stage-bar button:hover { border-color: #ea580c; color: #ea580c; }
+.home-stage-bar .mono { color: #d4d4d8; }
 .metrics {
   display: grid; grid-template-columns: repeat(3, 1fr); gap: 0;
   border: 1px solid var(--line); margin: 36px 0;

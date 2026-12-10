@@ -1,12 +1,11 @@
 "use client";
 
-import { Html, OrbitControls, ContactShadows } from "@react-three/drei";
+import { ContactShadows, Html, OrbitControls } from "@react-three/drei";
 import { Canvas, useFrame } from "@react-three/fiber";
 import { useMemo, useRef, type RefObject } from "react";
-import type { Group } from "three";
+import { MathUtils, type Group } from "three";
 import type { CellSnapshot } from "@/lib/cell/cycle";
-import { GRIP_OPEN, TABLE_TOP_Z } from "@/lib/cell/kinematics";
-import { MEASURED_PICK, PLACE } from "@/lib/cell/kinematics";
+import { GRIP_OPEN, MEASURED_PICK, PLACE, TABLE_TOP_Z } from "@/lib/cell/kinematics";
 
 type Props = {
   snap: RefObject<CellSnapshot>;
@@ -15,11 +14,22 @@ type Props = {
   state: string;
 };
 
-const graphite = "#6d7278";
-const accent = "#e06b1f";
-const black = "#1a1a1a";
-const table = "#c4b39a";
-const post = "#9a9c9f";
+const AL = "#9aa0a6";
+const AL_DARK = "#5c6166";
+const JOINT = "#c2410c";
+const BLACK = "#1c1d20";
+const TABLE = "#3a3d42";
+
+function Metal({ color, metalness = 0.68, roughness = 0.32 }: { color: string; metalness?: number; roughness?: number }) {
+  return <meshStandardMaterial color={color} metalness={metalness} roughness={roughness} envMapIntensity={0.9} />;
+}
+
+function lerpAng(cur: number, target: number, k: number) {
+  let d = target - cur;
+  while (d > Math.PI) d -= Math.PI * 2;
+  while (d < -Math.PI) d += Math.PI * 2;
+  return cur + d * k;
+}
 
 function Arm({ snap }: { snap: RefObject<CellSnapshot> }) {
   const pan = useRef<Group>(null);
@@ -30,80 +40,92 @@ function Arm({ snap }: { snap: RefObject<CellSnapshot> }) {
   const w3 = useRef<Group>(null);
   const left = useRef<Group>(null);
   const right = useRef<Group>(null);
+  const q = useRef({ pan: 0, lift: 0, elbow: 0, w1: 0, w2: 0, w3: 0, g: GRIP_OPEN });
 
-  useFrame(() => {
-    const q = snap.current.joints;
-    const g = snap.current.gripper;
-    if (pan.current) pan.current.rotation.z = q.shoulder_pan;
-    if (lift.current) lift.current.rotation.y = -q.shoulder_lift;
-    if (elbow.current) elbow.current.rotation.y = -q.elbow;
-    if (w1.current) w1.current.rotation.y = -q.wrist_1;
-    if (w2.current) w2.current.rotation.x = q.wrist_2;
-    if (w3.current) w3.current.rotation.x = q.wrist_3;
-    if (left.current) left.current.position.y = g;
-    if (right.current) right.current.position.y = -g;
+  useFrame((_, dt) => {
+    const j = snap.current.joints;
+    const k = 1 - Math.exp(-14 * Math.min(dt, 0.05));
+    q.current.pan = lerpAng(q.current.pan, j.shoulder_pan, k);
+    q.current.lift = lerpAng(q.current.lift, -j.shoulder_lift, k);
+    q.current.elbow = lerpAng(q.current.elbow, -j.elbow, k);
+    q.current.w1 = lerpAng(q.current.w1, -j.wrist_1, k);
+    q.current.w2 = lerpAng(q.current.w2, j.wrist_2, k);
+    q.current.w3 = lerpAng(q.current.w3, j.wrist_3, k);
+    q.current.g = MathUtils.lerp(q.current.g, snap.current.gripper, k);
+    if (pan.current) pan.current.rotation.z = q.current.pan;
+    if (lift.current) lift.current.rotation.y = q.current.lift;
+    if (elbow.current) elbow.current.rotation.y = q.current.elbow;
+    if (w1.current) w1.current.rotation.y = q.current.w1;
+    if (w2.current) w2.current.rotation.x = q.current.w2;
+    if (w3.current) w3.current.rotation.x = q.current.w3;
+    if (left.current) left.current.position.y = q.current.g;
+    if (right.current) right.current.position.y = -q.current.g;
   });
 
   return (
     <group>
-      <mesh position={[0, 0, 0.04]} rotation={[Math.PI / 2, 0, 0]} castShadow>
-        <cylinderGeometry args={[0.085, 0.085, 0.08, 28]} />
-        <meshStandardMaterial color={graphite} metalness={0.35} roughness={0.45} />
+      <mesh position={[0, 0, 0.035]} rotation={[Math.PI / 2, 0, 0]} castShadow>
+        <cylinderGeometry args={[0.09, 0.1, 0.07, 48]} />
+        <Metal color={AL_DARK} roughness={0.4} />
       </mesh>
-      <mesh position={[0, 0, 0.09]} rotation={[Math.PI / 2, 0, 0]} castShadow>
-        <cylinderGeometry args={[0.055, 0.055, 0.04, 24]} />
-        <meshStandardMaterial color={accent} metalness={0.2} roughness={0.4} />
+      <mesh position={[0, 0, 0.078]} rotation={[Math.PI / 2, 0, 0]} castShadow>
+        <cylinderGeometry args={[0.062, 0.062, 0.028, 40]} />
+        <Metal color={JOINT} metalness={0.4} roughness={0.36} />
       </mesh>
 
       <group ref={pan} position={[0, 0, 0.14]}>
         <mesh rotation={[Math.PI / 2, 0, 0]} castShadow>
-          <cylinderGeometry args={[0.048, 0.048, 0.07, 24]} />
-          <meshStandardMaterial color={accent} metalness={0.2} roughness={0.4} />
+          <cylinderGeometry args={[0.05, 0.05, 0.08, 40]} />
+          <Metal color={JOINT} metalness={0.4} roughness={0.36} />
         </mesh>
         <group ref={lift}>
-          <mesh position={[0.14, 0, 0]} castShadow>
-            <boxGeometry args={[0.28, 0.072, 0.072]} />
-            <meshStandardMaterial color={graphite} metalness={0.3} roughness={0.42} />
+          <mesh position={[0.14, 0, 0]} rotation={[0, 0, Math.PI / 2]} castShadow>
+            <cylinderGeometry args={[0.034, 0.034, 0.28, 28]} />
+            <Metal color={AL} />
+          </mesh>
+          <mesh position={[0.14, 0, 0]} rotation={[0, 0, Math.PI / 2]}>
+            <cylinderGeometry args={[0.038, 0.038, 0.055, 28]} />
+            <Metal color={AL_DARK} roughness={0.38} />
           </mesh>
           <mesh castShadow>
-            <cylinderGeometry args={[0.038, 0.038, 0.07, 20]} />
-            <meshStandardMaterial color={accent} metalness={0.2} roughness={0.4} />
+            <cylinderGeometry args={[0.04, 0.04, 0.072, 36]} />
+            <Metal color={JOINT} metalness={0.4} roughness={0.36} />
           </mesh>
           <group ref={elbow} position={[0.28, 0, 0]}>
-            <mesh position={[0.125, 0, 0]} castShadow>
-              <boxGeometry args={[0.25, 0.062, 0.062]} />
-              <meshStandardMaterial color={accent} metalness={0.2} roughness={0.4} />
+            <mesh position={[0.125, 0, 0]} rotation={[0, 0, Math.PI / 2]} castShadow>
+              <cylinderGeometry args={[0.03, 0.03, 0.25, 28]} />
+              <Metal color={AL} />
             </mesh>
             <mesh castShadow>
-              <cylinderGeometry args={[0.034, 0.034, 0.062, 20]} />
-              <meshStandardMaterial color={graphite} metalness={0.3} roughness={0.42} />
+              <cylinderGeometry args={[0.036, 0.036, 0.064, 36]} />
+              <Metal color={JOINT} metalness={0.4} roughness={0.36} />
             </mesh>
             <group ref={w1} position={[0.25, 0, 0]}>
               <mesh castShadow>
-                <cylinderGeometry args={[0.028, 0.028, 0.055, 20]} />
-                <meshStandardMaterial color={graphite} metalness={0.35} roughness={0.4} />
+                <cylinderGeometry args={[0.028, 0.028, 0.056, 32]} />
+                <Metal color={AL_DARK} />
               </mesh>
               <group ref={w2}>
                 <group ref={w3}>
-                  <mesh position={[0.04, 0, 0]} rotation={[0, 0, -Math.PI / 2]} castShadow>
-                    <cylinderGeometry args={[0.02, 0.02, 0.08, 16]} />
-                    <meshStandardMaterial color={black} metalness={0.5} roughness={0.35} />
+                  <mesh position={[0.045, 0, 0]} rotation={[0, 0, -Math.PI / 2]} castShadow>
+                    <cylinderGeometry args={[0.018, 0.02, 0.09, 24]} />
+                    <Metal color={BLACK} metalness={0.55} roughness={0.28} />
                   </mesh>
                   <group position={[0.12, 0, 0]}>
-                    <mesh position={[-0.01, 0, 0]} castShadow>
-                      <boxGeometry args={[0.03, 0.072, 0.038]} />
-                      <meshStandardMaterial color={accent} metalness={0.2} roughness={0.4} />
+                    <mesh position={[-0.008, 0, 0]} castShadow>
+                      <boxGeometry args={[0.028, 0.07, 0.036]} />
+                      <Metal color={AL_DARK} roughness={0.35} />
                     </mesh>
-                    <group ref={left} position={[0.01, GRIP_OPEN, 0]}>
-                      <mesh position={[0.028, 0, 0]} castShadow>
-                        <boxGeometry args={[0.058, 0.012, 0.022]} />
-                        <meshStandardMaterial color={black} metalness={0.4} roughness={0.4} />
+                    <group ref={left} position={[0.012, GRIP_OPEN, 0]}>
+                      <mesh position={[0.03, 0, 0]} castShadow>
+                        <boxGeometry args={[0.06, 0.01, 0.02]} />
+                        <Metal color={BLACK} metalness={0.5} roughness={0.3} />
                       </mesh>
                     </group>
-                    <group ref={right} position={[0.01, -GRIP_OPEN, 0]}>
-                      <mesh position={[0.028, 0, 0]} castShadow>
-                        <boxGeometry args={[0.058, 0.012, 0.022]} />
-                        <meshStandardMaterial color={black} metalness={0.4} roughness={0.4} />
+                    <group ref={right} position={[0.012, -GRIP_OPEN, 0]}>
+                      <mesh position={[0.03, 0, 0]} castShadow>
+                        <boxGeometry args={[0.06, 0.01, 0.02]} />
+                        <Metal color={BLACK} metalness={0.5} roughness={0.3} />
                       </mesh>
                     </group>
                   </group>
@@ -119,20 +141,27 @@ function Arm({ snap }: { snap: RefObject<CellSnapshot> }) {
 
 function Cup({ snap }: { snap: RefObject<CellSnapshot> }) {
   const ref = useRef<Group>(null);
-  useFrame(() => {
+  useFrame((_, dt) => {
     const c = snap.current.cup;
     if (!ref.current) return;
-    ref.current.position.set(c.x, c.y, c.z);
+    const k = 1 - Math.exp(-16 * Math.min(dt, 0.05));
+    ref.current.position.x = MathUtils.lerp(ref.current.position.x, c.x, k);
+    ref.current.position.y = MathUtils.lerp(ref.current.position.y, c.y, k);
+    ref.current.position.z = MathUtils.lerp(ref.current.position.z, c.z, k);
   });
   return (
-    <group ref={ref}>
+    <group ref={ref} position={[MEASURED_PICK.x, MEASURED_PICK.y, 0.075]}>
       <mesh rotation={[Math.PI / 2, 0, 0]} castShadow>
-        <cylinderGeometry args={[0.032, 0.028, 0.07, 24]} />
-        <meshStandardMaterial color="#f3efe8" roughness={0.55} metalness={0.05} />
+        <cylinderGeometry args={[0.031, 0.027, 0.068, 32]} />
+        <meshStandardMaterial color="#ece8e1" roughness={0.42} metalness={0.08} />
       </mesh>
-      <mesh position={[0.038, 0, 0.005]} rotation={[0, 0, Math.PI / 2]}>
-        <torusGeometry args={[0.018, 0.005, 8, 16, Math.PI]} />
-        <meshStandardMaterial color="#e7e0d6" roughness={0.5} />
+      <mesh position={[0, 0, 0.032]} rotation={[Math.PI / 2, 0, 0]}>
+        <cylinderGeometry args={[0.029, 0.029, 0.006, 32]} />
+        <meshStandardMaterial color="#d9d3cb" roughness={0.4} />
+      </mesh>
+      <mesh position={[0.036, 0, 0.004]} rotation={[0, 0, Math.PI / 2]}>
+        <torusGeometry args={[0.016, 0.0045, 10, 20, Math.PI]} />
+        <meshStandardMaterial color="#ded8d0" roughness={0.45} />
       </mesh>
     </group>
   );
@@ -152,11 +181,11 @@ function Pin({
   return (
     <group position={position}>
       <mesh visible={show}>
-        <sphereGeometry args={[0.012, 16, 16]} />
-        <meshStandardMaterial color="#c43b2e" emissive="#c43b2e" emissiveIntensity={0.25} />
+        <sphereGeometry args={[0.008, 16, 16]} />
+        <meshStandardMaterial color="#ea580c" emissive="#ea580c" emissiveIntensity={0.15} />
       </mesh>
-      <Html center distanceFactor={2.2} style={{ pointerEvents: "none" }} zIndexRange={[20, 0]}>
-        <div className="cell-pin" style={{ opacity: show ? 1 : 0, transform: show ? "none" : "scale(0.96)" }}>
+      <Html center distanceFactor={2.1} style={{ pointerEvents: "none" }} zIndexRange={[20, 0]}>
+        <div className="cell-pin" style={{ opacity: show ? 1 : 0 }}>
           <b>{id}</b>
           <span>{title}</span>
         </div>
@@ -165,17 +194,76 @@ function Pin({
   );
 }
 
+function OpticalTable() {
+  const holes = useMemo(() => {
+    const pts: [number, number, number][] = [];
+    for (let i = 0; i < 11; i++) {
+      for (let j = 0; j < 7; j++) {
+        pts.push([0.08 + i * 0.055, -0.18 + j * 0.055, 0.041]);
+      }
+    }
+    return pts;
+  }, []);
+  return (
+    <group>
+      <mesh position={[0.34, 0, 0.02]} receiveShadow>
+        <boxGeometry args={[0.78, 0.5, 0.04]} />
+        <meshStandardMaterial color={TABLE} roughness={0.62} metalness={0.22} />
+      </mesh>
+      {holes.map((p, n) => (
+        <mesh key={n} position={p} rotation={[Math.PI / 2, 0, 0]}>
+          <cylinderGeometry args={[0.004, 0.004, 0.006, 8]} />
+          <meshStandardMaterial color="#1a1b1e" roughness={0.8} />
+        </mesh>
+      ))}
+    </group>
+  );
+}
+
 function Markers() {
   return (
     <group>
-      <mesh position={[MEASURED_PICK.x, MEASURED_PICK.y, TABLE_TOP_Z + 0.002]} rotation={[0, 0, 0]}>
-        <ringGeometry args={[0.038, 0.048, 32]} />
-        <meshStandardMaterial color="#3d8f4a" roughness={0.5} />
+      <mesh position={[MEASURED_PICK.x, MEASURED_PICK.y, TABLE_TOP_Z + 0.003]} rotation={[Math.PI / 2, 0, 0]}>
+        <ringGeometry args={[0.036, 0.044, 48]} />
+        <meshStandardMaterial color="#3f7d4a" roughness={0.45} />
       </mesh>
-      <mesh position={[PLACE.x, PLACE.y, TABLE_TOP_Z + 0.008]}>
-        <boxGeometry args={[0.11, 0.11, 0.016]} />
-        <meshStandardMaterial color={accent} roughness={0.45} />
+      <mesh position={[PLACE.x, PLACE.y, TABLE_TOP_Z + 0.006]}>
+        <boxGeometry args={[0.1, 0.1, 0.012]} />
+        <meshStandardMaterial color="#c2410c" roughness={0.4} metalness={0.15} />
       </mesh>
+    </group>
+  );
+}
+
+function CameraPost() {
+  return (
+    <group>
+      <mesh position={[0.18, 0.21, 0.02]} rotation={[Math.PI / 2, 0, 0]}>
+        <cylinderGeometry args={[0.028, 0.032, 0.04, 24]} />
+        <Metal color={AL_DARK} />
+      </mesh>
+      <mesh position={[0.18, 0.21, 0.22]} rotation={[Math.PI / 2, 0, 0]}>
+        <cylinderGeometry args={[0.01, 0.01, 0.4, 16]} />
+        <Metal color={AL} roughness={0.35} />
+      </mesh>
+      <mesh position={[0.19, 0.1, 0.4]} rotation={[0.4, 0, 0.15]}>
+        <cylinderGeometry args={[0.007, 0.007, 0.22, 12]} />
+        <Metal color={AL_DARK} />
+      </mesh>
+      <group position={[0.2, 0.02, 0.4]} rotation={[0.15, 0.55, 0]}>
+        <mesh castShadow>
+          <boxGeometry args={[0.05, 0.09, 0.036]} />
+          <Metal color={BLACK} metalness={0.55} roughness={0.28} />
+        </mesh>
+        <mesh position={[0.03, 0, 0]} rotation={[0, 0, -Math.PI / 2]}>
+          <cylinderGeometry args={[0.014, 0.016, 0.02, 24]} />
+          <Metal color="#111" metalness={0.6} roughness={0.22} />
+        </mesh>
+        <mesh position={[0.042, 0, 0]} rotation={[0, 0, -Math.PI / 2]}>
+          <cylinderGeometry args={[0.011, 0.011, 0.008, 24]} />
+          <meshStandardMaterial color="#1a1a1a" metalness={0.8} roughness={0.12} />
+        </mesh>
+      </group>
     </group>
   );
 }
@@ -189,55 +277,20 @@ function activePin(state: string): "CAM" | "TF" | "GRIP" | "PLC" | "IK" {
 }
 
 function CellRig({ snap, cutaway, labels, state }: Props) {
-  const tableOpacity = cutaway ? 0.28 : 1;
   const pin = labels ? activePin(state) : "";
   return (
     <group rotation={[-Math.PI / 2, 0, 0]}>
-      <mesh position={[0.32, 0, 0.02]} receiveShadow>
-        <boxGeometry args={[0.72, 0.46, 0.04]} />
-        <meshStandardMaterial
-          color={table}
-          roughness={0.7}
-          metalness={0.05}
-          transparent={cutaway}
-          opacity={tableOpacity}
-        />
-      </mesh>
+      <OpticalTable />
       {cutaway && (
         <mesh position={[0.37, 0, 0.12]}>
           <boxGeometry args={[0.26, 0.32, 0.24]} />
-          <meshStandardMaterial color="#3d8f4a" wireframe opacity={0.5} transparent />
+          <meshStandardMaterial color="#3f7d4a" wireframe opacity={0.45} transparent />
         </mesh>
       )}
       <Arm snap={snap} />
       <Cup snap={snap} />
       <Markers />
-      <mesh position={[0.18, 0.2, 0.02]} rotation={[Math.PI / 2, 0, 0]}>
-        <cylinderGeometry args={[0.03, 0.03, 0.04, 16]} />
-        <meshStandardMaterial color={post} metalness={0.35} roughness={0.45} />
-      </mesh>
-      <mesh position={[0.18, 0.2, 0.22]} rotation={[Math.PI / 2, 0, 0]}>
-        <cylinderGeometry args={[0.011, 0.011, 0.4, 12]} />
-        <meshStandardMaterial color={post} metalness={0.4} roughness={0.4} />
-      </mesh>
-      <mesh position={[0.19, 0.1, 0.4]} rotation={[0.4, 0, 0.15]}>
-        <boxGeometry args={[0.012, 0.22, 0.012]} />
-        <meshStandardMaterial color={post} metalness={0.4} roughness={0.4} />
-      </mesh>
-      <group position={[0.2, 0.02, 0.4]} rotation={[0.15, 0.55, 0]}>
-        <mesh castShadow>
-          <boxGeometry args={[0.055, 0.1, 0.04]} />
-          <meshStandardMaterial color={black} metalness={0.5} roughness={0.3} />
-        </mesh>
-        <mesh position={[0.032, 0, 0]} rotation={[0, 0, -Math.PI / 2]}>
-          <cylinderGeometry args={[0.016, 0.018, 0.022, 16]} />
-          <meshStandardMaterial color="#2a2a2a" />
-        </mesh>
-        <mesh position={[0.044, 0, 0]} rotation={[0, 0, -Math.PI / 2]}>
-          <ringGeometry args={[0.012, 0.018, 20]} />
-          <meshStandardMaterial color={accent} />
-        </mesh>
-      </group>
+      <CameraPost />
       <Pin position={[0.2, 0.08, 0.48]} id="CAM" title="JPEG replay" show={pin === "CAM"} />
       <Pin position={[MEASURED_PICK.x, MEASURED_PICK.y - 0.06, 0.18]} id="TF" title="target" show={pin === "TF"} />
       <Pin position={[MEASURED_PICK.x, MEASURED_PICK.y, 0.22]} id="GRIP" title="gripper" show={pin === "GRIP"} />
@@ -250,10 +303,21 @@ function CellRig({ snap, cutaway, labels, state }: Props) {
 function Lights() {
   return (
     <>
-      <ambientLight intensity={0.72} />
-      <directionalLight position={[1.4, 2.2, 1.1]} intensity={1.35} castShadow shadow-mapSize={1024} />
-      <directionalLight position={[-1.2, 1.2, -0.6]} intensity={0.35} />
-      <directionalLight position={[0.2, 0.8, 1.6]} intensity={0.25} color="#ffe8c8" />
+      <hemisphereLight args={["#f3f1ec", "#8a8680", 0.55]} />
+      <directionalLight
+        position={[1.6, 2.4, 1.2]}
+        intensity={1.55}
+        castShadow
+        shadow-mapSize={[2048, 2048]}
+        shadow-camera-near={0.2}
+        shadow-camera-far={6}
+        shadow-camera-left={-1.2}
+        shadow-camera-right={1.2}
+        shadow-camera-top={1.2}
+        shadow-camera-bottom={-1.2}
+      />
+      <directionalLight position={[-1.4, 1.4, -0.8]} intensity={0.28} />
+      <directionalLight position={[0.1, 0.9, 1.8]} intensity={0.22} color="#fff4e5" />
     </>
   );
 }
@@ -262,22 +326,26 @@ export default function CellCanvas({ snap, cutaway, labels, state }: Props) {
   const dpr = useMemo(() => (typeof window === "undefined" ? 1 : Math.min(2, window.devicePixelRatio || 1)), []);
   return (
     <Canvas
-      camera={{ position: [0.92, 0.58, 0.82], fov: 34, near: 0.05, far: 12 }}
+      camera={{ position: [1.02, 0.62, 0.78], fov: 32, near: 0.04, far: 14 }}
       dpr={dpr}
-      gl={{ antialias: true, alpha: true }}
+      gl={{ antialias: true, alpha: true, powerPreference: "high-performance" }}
       shadows
     >
-      <color attach="background" args={["#f6f3ee"]} />
+      <color attach="background" args={["#eceae6"]} />
+      <fog attach="fog" args={["#eceae6", 2.4, 6.5]} />
       <Lights />
       <CellRig snap={snap} cutaway={cutaway} labels={labels} state={state} />
-      <ContactShadows position={[0, -0.02, 0]} opacity={0.38} scale={2.6} blur={2.4} far={1.8} />
+      <ContactShadows position={[0, -0.01, 0]} opacity={0.42} scale={2.8} blur={2.1} far={2} color="#1a1a1a" />
       <OrbitControls
         makeDefault
         enablePan={false}
-        minDistance={0.65}
-        maxDistance={2.1}
-        maxPolarAngle={Math.PI / 2.08}
-        target={[0.28, 0.16, 0.02]}
+        minDistance={0.7}
+        maxDistance={2.0}
+        maxPolarAngle={Math.PI / 2.12}
+        minPolarAngle={0.35}
+        target={[0.3, 0.18, 0.02]}
+        enableDamping
+        dampingFactor={0.08}
       />
     </Canvas>
   );
