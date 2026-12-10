@@ -42,11 +42,16 @@ export function ReachPlot() {
       data={data}
       height={360}
       layout={{
-        title: { text: "Reachable at table z = 0.09 m", font: { size: 12, color: "#8b95a3" }, x: 0 },
-        xaxis: { title: { text: "X (m)" }, scaleanchor: "y", scaleratio: 1 },
-        yaxis: { title: { text: "Y (m)" } },
+        xaxis: {
+          title: { text: "X (m)" },
+          range: [0.02, 0.72],
+          scaleanchor: "y",
+          scaleratio: 1,
+        },
+        yaxis: { title: { text: "Y (m)" }, range: [-0.38, 0.38] },
         showlegend: true,
-        margin: { t: 40, r: 12, b: 48, l: 48 },
+        legend: { orientation: "h", y: 1.08, x: 0 },
+        margin: { t: 48, r: 12, b: 48, l: 48 },
       }}
     />
   );
