@@ -9,9 +9,9 @@ export function ShadowPlot() {
     {
       type: "scatter",
       mode: "lines",
-      name: "mean |ctrl|",
+      name: "mean fingertip error",
       x: [...SHADOW.t],
-      y: [...SHADOW.mean_abs_ctrl],
+      y: SHADOW.mean_err_m.map((v) => v * 1000),
       line: { color: "#ea580c", width: 2.4 },
     },
   ];
@@ -21,9 +21,9 @@ export function ShadowPlot() {
       height={240}
       layout={{
         xaxis: { title: { text: "t (s)" } },
-        yaxis: { title: { text: "mean |ctrl|" } },
+        yaxis: { title: { text: "mean fingertip error (mm)" } },
         showlegend: false,
-        margin: { t: 24, r: 12, b: 48, l: 52 },
+        margin: { t: 24, r: 12, b: 48, l: 56 },
       }}
     />
   );

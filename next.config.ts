@@ -15,6 +15,7 @@ const nextConfig: NextConfig = {
       { source: "/work/tool-down-ik", destination: "/work/anthro-arm", permanent: true },
       { source: "/work/det-hold", destination: "/work", permanent: true },
       { source: "/work/plane-snap", destination: "/work", permanent: true },
+      { source: "/work/cassie-pd", destination: "/work", permanent: true },
     ];
   },
   async headers() {

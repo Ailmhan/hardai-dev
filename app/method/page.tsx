@@ -30,12 +30,15 @@ export default function MethodPage() {
         </li>
         <li>
           <Link href="/work/anthro-arm">anthro-arm</Link> — 7-DOF anthropomorphic
-          chain, not the pick-cell URDF.
+          chain, not the pick-cell URDF. Reachable position ≠ reachable pose.
         </li>
         <li>
-          <Link href="/work/shadow-curl">shadow-curl</Link> and{" "}
-          <Link href="/work/cassie-pd">cassie-pd</Link> — Menagerie models
-          (Shadow Hand, Cassie) with small drivers. Upstream credited.
+          <Link href="/work/panda-mink">panda-mink</Link> — mink collision IK on
+          a Menagerie Panda versus a table. Upstream credited.
+        </li>
+        <li>
+          <Link href="/work/shadow-curl">shadow-curl</Link> — mink fingertip IK
+          on Shadow Hand E3M5. About a centimetre of residual. Upstream credited.
         </li>
       </ul>
       <h2>Policy</h2>
