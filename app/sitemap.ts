@@ -11,16 +11,18 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/work/cell-gym",
     "/work/cell-gym/eval",
     "/work/ppo-pick",
+    "/work/pick-policy",
+    "/work/tool-down-ik",
+    "/work/det-hold",
+    "/work/plane-snap",
     "/method",
     "/method/policy",
     "/method/research",
     "/about",
     "/contact",
     "/legal",
-  ].map(
-    (path) => ({
-      url: `${base}${path}`,
-      lastModified: new Date("2026-12-10"),
-    }),
-  );
+  ].map((path) => ({
+    url: `${base}${path}`,
+    lastModified: new Date("2026-12-10"),
+  }));
 }

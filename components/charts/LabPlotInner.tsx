@@ -24,7 +24,8 @@ export default function LabPlotInner({
   className,
   revision,
 }: Props) {
-  const { scene: darkScene, ...darkRest } = plotlyDark;
+  const { scene: _scene, ...darkRest } = plotlyDark;
+  void _scene;
   const merged: Partial<Layout> = {
     ...darkRest,
     ...layout,
@@ -35,7 +36,6 @@ export default function LabPlotInner({
     uirevision: "hardai-lab",
   };
   if (layout?.yaxis2) merged.yaxis2 = layout.yaxis2;
-  if (layout?.scene) merged.scene = { ...darkScene, ...layout.scene };
 
   return (
     <div className={className ?? "labplot"}>

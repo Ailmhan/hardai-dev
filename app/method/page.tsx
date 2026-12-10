@@ -13,12 +13,12 @@ export default function MethodPage() {
         becomes a pose in the robot frame, whether the motion loop fails
         honestly, and whether a learned policy — if one exists — is measured.
       </p>
-      <h2>Three public pieces</h2>
+      <h2>Public pieces</h2>
       <ul>
         <li>
           <Link href="/work/ros2-perception-target">ROS 2 cell</Link> — detector
           → TF → classical <span className="mono">PickPolicy</span>. Cloneable
-          perception proof.
+          perception proof. Recorded RViz, not a live 3D stand-in.
         </li>
         <li>
           <Link href="/work/cell-gym">cell-gym</Link> — Gymnasium / MuJoCo plant
@@ -27,6 +27,13 @@ export default function MethodPage() {
         <li>
           <Link href="/work/ppo-pick">PPO run</Link> — 400k CPU steps, return
           rose, place success 0/20. Classical 19/20 on that plant.
+        </li>
+        <li>
+          <Link href="/work/pick-policy">pick-policy</Link>,{" "}
+          <Link href="/work/tool-down-ik">tool-down-ik</Link>,{" "}
+          <Link href="/work/det-hold">det-hold</Link>,{" "}
+          <Link href="/work/plane-snap">plane-snap</Link> — the same loop as pip
+          packages, without ROS.
         </li>
       </ul>
       <h2>Policy</h2>

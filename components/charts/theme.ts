@@ -55,7 +55,6 @@ export const plotlyDark = {
     xaxis: { ...axisDark, backgroundcolor: "#0e1216", gridcolor: "#1c242c", title: { text: "X (m)" } },
     yaxis: { ...axisDark, backgroundcolor: "#0e1216", gridcolor: "#1c242c", title: { text: "Y (m)" } },
     zaxis: { ...axisDark, backgroundcolor: "#0e1216", gridcolor: "#1c242c", title: { text: "Z (m)" } },
-    camera: { eye: { x: 1.55, y: 1.35, z: 0.95 } },
   },
 } satisfies Partial<Layout>;
 

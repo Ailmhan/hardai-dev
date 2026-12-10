@@ -13,11 +13,10 @@ export default function CellPage() {
   return (
     <article>
       <p className="meta">Shareable · /work/ros2-perception-target/cell</p>
-      <h1>The cell, as a product card.</h1>
+      <h1>The cell, as recorded RViz.</h1>
       <p className="lead">
-        Same numbers as the case study. Play, orbit, abort. This is a URDF
-        stand-in driven by the measured cycle — not a commissioned arm and not a
-        trained policy.
+        Same numbers as the case study. Two mp4s on Vercel CDN — not a live 3D
+        stand-in, not a commissioned arm, not a trained policy.
       </p>
       <p>
         <Link href="/work/ros2-perception-target">Case study</Link>

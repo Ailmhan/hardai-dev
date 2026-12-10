@@ -50,15 +50,20 @@ export default function AboutPage() {
         : detector → pose in the robot frame → classical pick policy.{" "}
         <a href="https://github.com/Ailmhan/cell-gym">cell-gym</a>: Gymnasium /
         MuJoCo plant, same observe / act contract. PPO, 400k CPU steps, place
-        0/20; classical 19/20 on that plant. Textbook kinematics otherwise. One
-        ESP32 talking display, not a robot. No industrial cell commissioning.
+        0/20; classical 19/20 on that plant. Sister libraries:{" "}
+        <a href="https://github.com/Ailmhan/pick-policy">pick-policy</a>,{" "}
+        <a href="https://github.com/Ailmhan/tool-down-ik">tool-down-ik</a>,{" "}
+        <a href="https://github.com/Ailmhan/det-hold">det-hold</a>,{" "}
+        <a href="https://github.com/Ailmhan/plane-snap">plane-snap</a>. Textbook
+        kinematics otherwise. One ESP32 talking display, not a robot. No
+        industrial cell commissioning.
       </p>
 
       <h2>Eight years</h2>
       <p>
         Production ML and product software, not eight years of shipping cells.
-        The public robotics artifacts are the two repositories linked above. They
-        are new. Do not treat them as a multi-year cell log.
+        The public robotics artifacts are the repositories linked above. They are
+        new. Do not treat them as a multi-year cell log.
       </p>
     </article>
   );
