@@ -6,20 +6,19 @@ export default function Home() {
   return (
     <main>
       <p className="meta">Alimhan Nurekenov · perception / integration · Astana</p>
-      <h1>Public cell loop. Recorded RViz. Libraries you can pip install.</h1>
+      <h1>A pick cell. A human-like arm. A Shadow Hand. A Cassie fall.</h1>
       <p className="lead">
-        Detector → pose in <span className="mono">base_link</span> → classical
-        pick. A Gymnasium plant with the same observe/act boxes. One PPO run that
-        learned a curve and did not place. Four sister Python packages for IK,
-        hold, plane snap, and the FSM. Measured 10 Dec 2026. Not a commissioned
-        arm.
+        The ROS cell stays the original perception loop. The other public repos
+        are different machines: a 7-DOF anthropomorphic arm, a Menagerie Shadow
+        Hand curl, a Cassie PD-versus-drop. PPO on the cup plant still did not
+        place. Not a commissioned robot.
       </p>
       <p>
         <Link className="btn" href="/work">
           All work
         </Link>
-        <Link className="btn ghost" href="/work/ros2-perception-target/cell">
-          Cell videos
+        <Link className="btn ghost" href="/work/anthro-arm">
+          Human-like arm
         </Link>
         <a className="btn ghost" href="https://github.com/Ailmhan/ros2-perception-target">
           ROS 2 repo
@@ -34,16 +33,16 @@ export default function Home() {
           <span>image → PoseStamped · n=10 warm · 10 Dec 2026</span>
         </div>
         <div>
-          <b>7800 ms</b>
-          <span>ROS pick cycle · 10/10 scripted interpolation</span>
+          <b>0.18 mm</b>
+          <span>anthro-arm median IK error · 40/40</span>
         </div>
         <div>
-          <b>19 / 20</b>
-          <span>classical PickPolicy on the MuJoCo plant</span>
+          <b>20 act.</b>
+          <span>Shadow Hand E3M5 curl · Menagerie</span>
         </div>
         <div>
-          <b>0 / 20</b>
-          <span>PPO place after 400k CPU steps</span>
+          <b>0.20 vs 0.83 m</b>
+          <span>Cassie pelvis drop at 0.5 s · PD vs free</span>
         </div>
       </div>
 

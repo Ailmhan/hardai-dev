@@ -29,11 +29,13 @@ export default function MethodPage() {
           rose, place success 0/20. Classical 19/20 on that plant.
         </li>
         <li>
-          <Link href="/work/pick-policy">pick-policy</Link>,{" "}
-          <Link href="/work/tool-down-ik">tool-down-ik</Link>,{" "}
-          <Link href="/work/det-hold">det-hold</Link>,{" "}
-          <Link href="/work/plane-snap">plane-snap</Link> — the same loop as pip
-          packages, without ROS.
+          <Link href="/work/anthro-arm">anthro-arm</Link> — 7-DOF anthropomorphic
+          chain, not the pick-cell URDF.
+        </li>
+        <li>
+          <Link href="/work/shadow-curl">shadow-curl</Link> and{" "}
+          <Link href="/work/cassie-pd">cassie-pd</Link> — Menagerie models
+          (Shadow Hand, Cassie) with small drivers. Upstream credited.
         </li>
       </ul>
       <h2>Policy</h2>

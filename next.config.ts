@@ -9,6 +9,14 @@ const immutable = [
 const nextConfig: NextConfig = {
   reactStrictMode: true,
   transpilePackages: ["plotly.js-dist-min", "react-plotly.js"],
+  async redirects() {
+    return [
+      { source: "/work/pick-policy", destination: "/work/anthro-arm", permanent: true },
+      { source: "/work/tool-down-ik", destination: "/work/anthro-arm", permanent: true },
+      { source: "/work/det-hold", destination: "/work", permanent: true },
+      { source: "/work/plane-snap", destination: "/work", permanent: true },
+    ];
+  },
   async headers() {
     return [
       { source: "/:path*.mp4", headers: immutable },

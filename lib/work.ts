@@ -22,6 +22,39 @@ export const WORK: WorkItem[] = [
     github: "https://github.com/Ailmhan/ros2-perception-target",
   },
   {
+    href: "/work/anthro-arm",
+    title: "7-DOF human-like arm",
+    kicker: "PoE · DLS IK · not the pick cell",
+    blurb:
+      "Spherical shoulder, elbow, spherical wrist. 40/40 FK→IK, median 0.18 mm, ~4 ms. Typical adult lengths, not a measured person.",
+    tags: ["Kinematics", "7-DOF", "Anthropomorphic"],
+    img: "/anthro-arm.svg",
+    alt: "Side-view stick figure of a 7-DOF anthropomorphic arm, rest and reach",
+    github: "https://github.com/Ailmhan/anthro-arm",
+  },
+  {
+    href: "/work/shadow-curl",
+    title: "Shadow Hand scripted curl",
+    kicker: "MuJoCo Menagerie · E3M5",
+    blurb:
+      "Vendored Shadow Robot MJCF. 20 position actuators, 30 DoF. Ramp a fist. Not a grasp policy and not a real hand.",
+    tags: ["MuJoCo", "Dexterous hand", "Menagerie"],
+    img: "/shadow-hand.png",
+    alt: "Shadow Hand E3M5 from MuJoCo Menagerie",
+    github: "https://github.com/Ailmhan/shadow-curl",
+  },
+  {
+    href: "/work/cassie-pd",
+    title: "Cassie PD vs free fall",
+    kicker: "Agility Cassie · Menagerie",
+    blurb:
+      "Computed-torque PD on ten motors. At 0.5 s pelvis drop 0.20 m vs 0.83 m open-loop. Not a walk. Not a real Cassie.",
+    tags: ["MuJoCo", "Biped", "PD"],
+    img: "/cassie.png",
+    alt: "Agility Cassie from MuJoCo Menagerie",
+    github: "https://github.com/Ailmhan/cassie-pd",
+  },
+  {
     href: "/work/cell-gym",
     title: "Tabletop cup-pick env",
     kicker: "Gymnasium · MuJoCo",
@@ -40,49 +73,5 @@ export const WORK: WorkItem[] = [
     img: "/ppo_curve.png",
     alt: "PPO dense return curve on CellPick-v0",
     github: "https://github.com/Ailmhan/cell-gym",
-  },
-  {
-    href: "/work/pick-policy",
-    title: "Classical pick FSM, no ROS",
-    kicker: "observe / act · abort",
-    blurb:
-      "The same PickPolicy as the ROS node, pip-installable. Workspace gate, table snap, IK jitter, abort → home.",
-    tags: ["FSM", "IK", "Diagnostics"],
-    img: "/pick-cell.jpg",
-    alt: "RViz pick cell used as the policy case still",
-    github: "https://github.com/Ailmhan/pick-policy",
-  },
-  {
-    href: "/work/tool-down-ik",
-    title: "Closed-form tool-down IK",
-    kicker: "6-axis · no MoveIt",
-    blurb:
-      "Same lengths as the URDF stand-in. Wrist locked down. Reach grid at table z. CLI prints joints + TCP error.",
-    tags: ["Kinematics", "Reach", "pytest"],
-    img: "/env_place.png",
-    alt: "Tabletop plant used as the IK still",
-    github: "https://github.com/Ailmhan/tool-down-ik",
-  },
-  {
-    href: "/work/det-hold",
-    title: "N-frame detection hold",
-    kicker: "Hysteresis · lost-target",
-    blurb:
-      "Min score, proximity, timeout. A tracker that flips every frame is not a grasp. Same gate as PickPolicy.observe_target.",
-    tags: ["Perception", "Gate", "pytest"],
-    img: "/pick-cell.jpg",
-    alt: "Detection overlay still from the pick cell",
-    github: "https://github.com/Ailmhan/det-hold",
-  },
-  {
-    href: "/work/plane-snap",
-    title: "Mug prior, then table plane",
-    kicker: "No depth camera",
-    blurb:
-      "Pinhole Z from bbox height, then snap z = 0.09 m. The two depth stories the ROS cell actually uses.",
-    tags: ["Depth prior", "Pinhole", "pytest"],
-    img: "/env_grasp.png",
-    alt: "Grasp still from the MuJoCo plant",
-    github: "https://github.com/Ailmhan/plane-snap",
   },
 ];

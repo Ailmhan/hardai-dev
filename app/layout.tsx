@@ -52,10 +52,9 @@ const jsonLd = {
     "https://github.com/Ailmhan",
     "https://github.com/Ailmhan/ros2-perception-target",
     "https://github.com/Ailmhan/cell-gym",
-    "https://github.com/Ailmhan/pick-policy",
-    "https://github.com/Ailmhan/tool-down-ik",
-    "https://github.com/Ailmhan/det-hold",
-    "https://github.com/Ailmhan/plane-snap",
+    "https://github.com/Ailmhan/anthro-arm",
+    "https://github.com/Ailmhan/shadow-curl",
+    "https://github.com/Ailmhan/cassie-pd",
     "https://www.linkedin.com/in/alimhan-nurekenov-568a111ba/",
   ],
 };
@@ -102,7 +101,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
               <Link href="/legal">Legal</Link>
               <a href="https://github.com/Ailmhan/ros2-perception-target">ROS 2</a>
               <a href="https://github.com/Ailmhan/cell-gym">cell-gym</a>
-              <a href="https://github.com/Ailmhan/pick-policy">pick-policy</a>
+              <a href="https://github.com/Ailmhan/anthro-arm">anthro-arm</a>
             </nav>
             Astana area · on-site EU · sponsorship required ·{" "}
             <a href="mailto:alimhannurekenov@gmail.com">alimhannurekenov@gmail.com</a>
