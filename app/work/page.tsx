@@ -8,12 +8,11 @@ export default function WorkIndex() {
   return (
     <article>
       <p className="meta">Work</p>
-      <h1>The cell, the plant, the miss, and the libraries it is made of.</h1>
+      <h1>Separate machines. One original cell.</h1>
       <p className="lead">
-        Perception cell, Gymnasium plant, one PPO run with a real curve, then the
-        four pieces you can install without ROS: IK, detection hold, table snap,
-        pick FSM. GitHub history is not rewritten. Nothing here is a commissioned
-        arm.
+        The ROS pick cell is the perception artifact. The arm, the Shadow Hand,
+        and Cassie are different stacks — not slices of that cell. GitHub history
+        is not rewritten. Nothing here is a commissioned robot.
       </p>
       {WORK.map((item) => (
         <Link className="card" href={item.href} key={item.href}>
@@ -31,21 +30,25 @@ export default function WorkIndex() {
         </Link>
       ))}
       <p>
-        Recorded RViz (no live 3D):{" "}
+        Recorded RViz:{" "}
         <Link href="/work/ros2-perception-target/cell">
           /work/ros2-perception-target/cell
         </Link>
-        . Eval HUD (two mp4s + Plotly series):{" "}
+        . Eval HUD:{" "}
         <Link href="/work/ros2-perception-target/eval">
           /work/ros2-perception-target/eval
         </Link>
-        . Notes: <Link href="/method/research">/method/research</Link>.
+        .
       </p>
       <h2>Not listed here</h2>
       <ul>
         <li>Production RAG at Bilim Group — on the CV, not a public robot cell.</li>
         <li>CAI Concierge AI — company product, not this domain.</li>
         <li>An ESP32 talking display — built, not a robot, not this repository.</li>
+        <li>
+          pick-policy / tool-down-ik / det-hold / plane-snap — those GitHub repos
+          still exist; they were slices of the cell and are not case studies.
+        </li>
       </ul>
     </article>
   );
